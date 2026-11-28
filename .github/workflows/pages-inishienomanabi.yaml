@@ -4,7 +4,7 @@ name: Deploy inishienomanabi to Cloudflare Pages
 
 on:
   push:
-    branches: ["static-site"]
+    branches: ["main"]
     paths:
       - "inishienomanabi/**"
       - ".github/workflows/pages-inishienomanabi.yaml"

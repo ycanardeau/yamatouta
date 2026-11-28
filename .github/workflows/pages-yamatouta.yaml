@@ -4,7 +4,7 @@ name: Deploy yamatouta to Cloudflare Pages
 
 on:
   push:
-    branches: ["static-site"]
+    branches: ["main"]
     paths:
       - "frontend/**"
       - ".github/workflows/pages-yamatouta.yaml"
