@@ -34,7 +34,7 @@ const config = ((): IConfig => {
 
 	if (result.value) return result.value;
 
-	throw new Error(result.error.details[0].message);
+	throw new Error(result.error?.details[0].message);
 })();
 
 export const isReadOnly = config.dataSource === 'json';

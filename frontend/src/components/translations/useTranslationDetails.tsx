@@ -1,13 +1,13 @@
 import { translationApi } from '@/api/translationApi';
 import { ITranslationDto } from '@/dto/ITranslationDto';
 import { TranslationOptionalField } from '@/models/translations/TranslationOptionalField';
+import { useParams } from '@tanstack/react-router';
 import React from 'react';
-import { useParams } from 'react-router-dom';
 
 export const useTranslationDetails = <T,>(
 	factory: (translation: ITranslationDto) => T,
 ): [T | undefined] => {
-	const { id } = useParams();
+	const { id } = useParams({ strict: false });
 
 	const [translation, setTranslation] = React.useState<T>();
 

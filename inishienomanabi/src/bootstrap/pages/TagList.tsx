@@ -1,8 +1,8 @@
 import { SortLink, taggedUrl } from '@/bootstrap/parts';
 import { listTags } from '@/data/database';
 import { useAsync, useNoIndex, useTitle } from '@/shared/hooks';
+import { Link, useSearchParams } from '@/shared/router';
 import React from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
 
 // views/tags/list.php
 const TagList = (): React.ReactElement => {

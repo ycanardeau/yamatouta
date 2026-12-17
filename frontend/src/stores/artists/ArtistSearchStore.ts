@@ -4,7 +4,7 @@ import { ArtistSortRule } from '@/models/artists/ArtistSortRule';
 import { ArtistType } from '@/models/artists/ArtistType';
 import { PaginationStore } from '@/stores/PaginationStore';
 import {
-	LocationStateStore,
+	IStateStore,
 	StateChangeEvent,
 	includesAny,
 } from '@aigamo/route-sphere';
@@ -34,9 +34,7 @@ const clearResultsByQueryKeys: (keyof ArtistSearchRouteParams)[] = [
 	'artistType',
 ];
 
-export class ArtistSearchStore
-	implements LocationStateStore<ArtistSearchRouteParams>
-{
+export class ArtistSearchStore implements IStateStore<ArtistSearchRouteParams> {
 	readonly pagination = new PaginationStore({ pageSize: 50 });
 	@observable artists: IArtistDto[] = [];
 	@observable sort = ArtistSortRule.UpdatedDesc;
@@ -98,7 +96,7 @@ export class ArtistSearchStore
 		}
 	};
 
-	@computed.struct get locationState(): ArtistSearchRouteParams {
+	@computed.struct get state(): ArtistSearchRouteParams {
 		return {
 			page: this.pagination.page,
 			pageSize: this.pagination.pageSize,
@@ -107,7 +105,7 @@ export class ArtistSearchStore
 			artistType: this.artistType ? this.artistType : undefined,
 		};
 	}
-	set locationState(value: ArtistSearchRouteParams) {
+	set state(value: ArtistSearchRouteParams) {
 		this.pagination.page = value.page ?? 1;
 		this.pagination.pageSize = value.pageSize ?? 50;
 		this.sort = value.sort ?? ArtistSortRule.UpdatedDesc;
@@ -115,11 +113,11 @@ export class ArtistSearchStore
 		this.artistType = value.artistType ?? '';
 	}
 
-	validateLocationState = (data: any): data is ArtistSearchRouteParams => {
+	validateState = (data: any): data is ArtistSearchRouteParams => {
 		return validate(data);
 	};
 
-	onLocationStateChange = (
+	onStateChange = (
 		event: StateChangeEvent<ArtistSearchRouteParams>,
 	): void => {
 		const clearResults = includesAny(clearResultsByQueryKeys, event.keys);

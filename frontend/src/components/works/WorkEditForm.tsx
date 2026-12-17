@@ -16,10 +16,10 @@ import {
 	EuiSpacer,
 	useGeneratedHtmlId,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface WorkEditFormProps {
 	work?: WorkEditDto;
@@ -45,7 +45,7 @@ export const WorkEditForm = observer(
 
 						const work = await store.submit();
 
-						navigate(EntryUrlMapper.details(work));
+						navigate({ href: EntryUrlMapper.details(work) });
 					}}
 				>
 					<EuiFormRow label={t('works.name')}>
@@ -105,9 +105,11 @@ export const WorkEditForm = observer(
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(
-								work ? EntryUrlMapper.details(work) : '/works',
-							);
+							navigate({
+								href: work
+									? EntryUrlMapper.details(work)
+									: '/works',
+							});
 						}}
 					>
 						{t('shared.cancel')}

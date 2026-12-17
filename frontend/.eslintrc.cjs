@@ -1,17 +1,14 @@
 module.exports = {
 	parser: '@typescript-eslint/parser',
 	parserOptions: {
-		project: 'tsconfig.json',
+		projectService: true,
 		sourceType: 'module',
 		tsconfigRootDir: __dirname,
 	},
-	plugins: [
-		'@typescript-eslint/eslint-plugin',
-	],
+	plugins: ['@typescript-eslint/eslint-plugin', 'react-hooks'],
 	extends: [
 		'plugin:@typescript-eslint/recommended',
 		'plugin:prettier/recommended',
-		'react-app',
 	],
 	root: true,
 	env: {
@@ -20,6 +17,10 @@ module.exports = {
 	},
 	ignorePatterns: [
 		'.eslintrc.cjs',
+		'eslint.config.js',
+		'dist',
+		'src/routeTree.gen.ts',
+		'src/utils/validate-fns.js',
 	],
 	rules: {
 		'@typescript-eslint/interface-name-prefix': 'off',
@@ -27,5 +28,7 @@ module.exports = {
 		'@typescript-eslint/explicit-module-boundary-types': 'off',
 		'@typescript-eslint/no-explicit-any': 'off',
 		'@typescript-eslint/no-empty-function': 'off',
+		'react-hooks/rules-of-hooks': 'error',
+		'react-hooks/exhaustive-deps': 'warn',
 	},
 };

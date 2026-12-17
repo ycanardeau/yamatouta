@@ -30,7 +30,7 @@ export const Pagination = observer(({ store }: PaginationProps) => {
 		<EuiButtonEmpty
 			size="xs"
 			color="text"
-			iconType="arrowDown"
+			iconType="chevronSingleDown"
 			iconSide="right"
 			onClick={onButtonClick}
 		>

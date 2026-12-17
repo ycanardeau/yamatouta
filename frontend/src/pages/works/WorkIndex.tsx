@@ -5,12 +5,12 @@ import { WorkSearchOptions } from '@/components/works/WorkSearchOptions';
 import { WorkSearchTable } from '@/components/works/WorkSearchTable';
 import { Permission } from '@/models/Permission';
 import { WorkSearchStore } from '@/stores/works/WorkSearchStore';
-import { useLocationStateStore } from '@aigamo/route-sphere';
+import { useLocationState } from '@aigamo/route-sphere/tanstack-router';
 import { EuiButton, EuiSpacer } from '@elastic/eui';
 import { AddRegular } from '@fluentui/react-icons';
+import { useNavigate } from '@tanstack/react-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 const WorkIndex = (): React.ReactElement => {
 	const { t, ready } = useTranslation();
@@ -19,7 +19,7 @@ const WorkIndex = (): React.ReactElement => {
 
 	useYamatoutaTitle(t('shared.works'), ready);
 
-	useLocationStateStore(store);
+	useLocationState(store);
 
 	const navigate = useNavigate();
 
@@ -35,7 +35,7 @@ const WorkIndex = (): React.ReactElement => {
 						href="/works/create"
 						onClick={(e): void => {
 							e.preventDefault();
-							navigate('/works/create');
+							navigate({ href: '/works/create' });
 						}}
 						isDisabled={
 							!auth.permissionContext.hasPermission(

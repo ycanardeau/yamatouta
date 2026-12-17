@@ -3,7 +3,7 @@ import { IHashtagDto } from '@/dto/IHashtagDto';
 import { HashtagSortRule } from '@/models/hashtags/HashtagSortRule';
 import { PaginationStore } from '@/stores/PaginationStore';
 import {
-	LocationStateStore,
+	IStateStore,
 	StateChangeEvent,
 	includesAny,
 } from '@aigamo/route-sphere';
@@ -31,9 +31,7 @@ const clearResultsByQueryKeys: (keyof HashtagSearchRouteParams)[] = [
 	'query',
 ];
 
-export class HashtagSearchStore
-	implements LocationStateStore<HashtagSearchRouteParams>
-{
+export class HashtagSearchStore implements IStateStore<HashtagSearchRouteParams> {
 	readonly pagination = new PaginationStore({ pageSize: 50 });
 	@observable hashtags: IHashtagDto[] = [];
 	@observable sort = HashtagSortRule.ReferenceCountDesc;
@@ -113,7 +111,7 @@ export class HashtagSearchStore
 		}
 	};
 
-	@computed.struct get locationState(): HashtagSearchRouteParams {
+	@computed.struct get state(): HashtagSearchRouteParams {
 		return {
 			page: this.pagination.page,
 			pageSize: this.pagination.pageSize,
@@ -121,18 +119,18 @@ export class HashtagSearchStore
 			query: this.submittedQuery,
 		};
 	}
-	set locationState(value: HashtagSearchRouteParams) {
+	set state(value: HashtagSearchRouteParams) {
 		this.pagination.page = value.page ?? 1;
 		this.pagination.pageSize = value.pageSize ?? 50;
 		this.sort = value.sort ?? HashtagSortRule.ReferenceCountDesc;
 		this.setSubmittedQuery(value.query ?? '');
 	}
 
-	validateLocationState = (data: any): data is HashtagSearchRouteParams => {
+	validateState = (data: any): data is HashtagSearchRouteParams => {
 		return validate(data);
 	};
 
-	onLocationStateChange = (
+	onStateChange = (
 		event: StateChangeEvent<HashtagSearchRouteParams>,
 	): void => {
 		const clearResults = includesAny(clearResultsByQueryKeys, event.keys);

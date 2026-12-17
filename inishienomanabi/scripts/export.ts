@@ -69,8 +69,8 @@ const parseDump = (sql: string): Map<string, Row[]> => {
 						token === 'NULL'
 							? null
 							: token.startsWith('0x')
-							? Buffer.from(token.slice(2), 'hex')
-							: Number(token),
+								? Buffer.from(token.slice(2), 'hex')
+								: Number(token),
 					);
 				}
 				while (sql[i] === ' ') i++;

@@ -6,8 +6,6 @@ import { IWorkDto } from '@/dto/IWorkDto';
 import { WorkDetailsDto } from '@/dto/WorkDetailsDto';
 import { EntryUrlMapper } from '@/models/EntryUrlMapper';
 import { Permission } from '@/models/Permission';
-import WorkBasicInfo from '@/pages/works/WorkBasicInfo';
-import WorkQuotes from '@/pages/works/WorkQuotes';
 import { WorkDetailsStore } from '@/stores/works/WorkDetailsStore';
 import { EuiButton, EuiIcon } from '@elastic/eui';
 import {
@@ -16,10 +14,23 @@ import {
 	InfoRegular,
 	MusicNote2Regular,
 } from '@fluentui/react-icons';
+import { Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+
+const WorkDetailsStoreContext = React.createContext<
+	WorkDetailsStore | undefined
+>(undefined);
+
+export const useWorkDetailsStore = (): WorkDetailsStore => {
+	const store = React.useContext(WorkDetailsStoreContext);
+
+	if (store === undefined)
+		throw new Error('WorkDetailsStore is not provided');
+
+	return store;
+};
 
 interface LayoutProps {
 	store: WorkDetailsStore;
@@ -56,7 +67,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.edit(work));
+							navigate({ href: EntryUrlMapper.edit(work) });
 						}}
 						iconType={EditRegular}
 						isDisabled={
@@ -74,7 +85,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.revisions(work));
+							navigate({ href: EntryUrlMapper.revisions(work) });
 						}}
 						iconType={HistoryRegular}
 						isDisabled={
@@ -93,7 +104,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.details(work));
+							navigate({ href: EntryUrlMapper.details(work) });
 						},
 						prepend: <EuiIcon type={InfoRegular} />,
 						isSelected: tab === undefined,
@@ -105,7 +116,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(`/works/${work.id}/quotes`);
+							navigate({ href: `/works/${work.id}/quotes` });
 						},
 						prepend: <EuiIcon type={MusicNote2Regular} />,
 						isSelected: tab === 'quotes',
@@ -114,13 +125,9 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 				],
 			}}
 		>
-			<Routes>
-				<Route path="" element={<WorkBasicInfo work={work} />} />
-				<Route
-					path="quotes"
-					element={<WorkQuotes workDetailsStore={store} />}
-				/>
-			</Routes>
+			<WorkDetailsStoreContext.Provider value={store}>
+				<Outlet />
+			</WorkDetailsStoreContext.Provider>
 		</WorkPage>
 	);
 });

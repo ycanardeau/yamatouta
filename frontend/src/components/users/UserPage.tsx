@@ -6,8 +6,8 @@ import {
 	EuiPageHeaderProps,
 	EuiPageTemplate,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface UserPageProps {
 	user?: IUserDto;
@@ -35,7 +35,7 @@ export const UserPage = ({
 						href: '/users',
 						onClick: (e): void => {
 							e.preventDefault();
-							navigate('/users');
+							navigate({ href: '/users' });
 						},
 					})
 					.concat(
@@ -45,9 +45,11 @@ export const UserPage = ({
 									href: EntryUrlMapper.details(user),
 									onClick: (e): void => {
 										e.preventDefault();
-										navigate(EntryUrlMapper.details(user));
+										navigate({
+											href: EntryUrlMapper.details(user),
+										});
 									},
-							  }
+								}
 							: [],
 					)}
 			/>

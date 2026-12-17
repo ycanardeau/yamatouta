@@ -36,10 +36,7 @@ export interface Revision {
 }
 
 export type SuggestedEditStatus =
-	| 'Pending'
-	| 'Approved'
-	| 'Minor Diff'
-	| 'Rejected';
+	'Pending' | 'Approved' | 'Minor Diff' | 'Rejected';
 
 // A review, with the suggested edit it voted for.
 export interface Review {
@@ -166,8 +163,8 @@ export const listTranslations = async (
 		sort === 'ojp'
 			? by((t) => t.yamatokotoba, 'asc')
 			: sort === 'id'
-			? by((t) => t.id, 'desc')
-			: by((t) => t.reading, 'asc');
+				? by((t) => t.id, 'desc')
+				: by((t) => t.reading, 'asc');
 
 	return paginate(
 		[...(await load('translations'))].sort(comparer),
@@ -284,12 +281,12 @@ export const listTranslationsByTag = async (
 							by((t) => t.yamatokotoba, 'asc'),
 							by((t) => t.reading, 'asc'),
 							by((t) => t.japanese, 'asc'),
-					  )
+						)
 					: thenBy(
 							by((t) => t.reading, 'asc'),
 							by((t) => t.japanese, 'asc'),
 							by((t) => t.yamatokotoba, 'asc'),
-					  ),
+						),
 			),
 		page,
 		pageSize,

@@ -18,8 +18,8 @@ import {
 	listTranslationsByUser,
 } from '@/data/database';
 import { useAsync, useNoIndex, usePagination, useTitle } from '@/shared/hooks';
+import { Link, useParams } from '@/shared/router';
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
 
 // The breadcrumb and the side nav of views/users/*.php. Comments were hidden
 // from visitors, so the comments page is left out.

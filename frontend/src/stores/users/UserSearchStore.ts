@@ -4,7 +4,7 @@ import { UserGroup } from '@/models/users/UserGroup';
 import { UserSortRule } from '@/models/users/UserSortRule';
 import { PaginationStore } from '@/stores/PaginationStore';
 import {
-	LocationStateStore,
+	IStateStore,
 	StateChangeEvent,
 	includesAny,
 } from '@aigamo/route-sphere';
@@ -34,9 +34,7 @@ const clearResultsByQueryKeys: (keyof UserSearchRouteParams)[] = [
 	'userGroup',
 ];
 
-export class UserSearchStore
-	implements LocationStateStore<UserSearchRouteParams>
-{
+export class UserSearchStore implements IStateStore<UserSearchRouteParams> {
 	readonly pagination = new PaginationStore({ pageSize: 50 });
 	@observable users: IUserDto[] = [];
 	@observable sort = UserSortRule.CreatedAsc;
@@ -98,7 +96,7 @@ export class UserSearchStore
 		}
 	};
 
-	@computed.struct get locationState(): UserSearchRouteParams {
+	@computed.struct get state(): UserSearchRouteParams {
 		return {
 			page: this.pagination.page,
 			pageSize: this.pagination.pageSize,
@@ -107,7 +105,7 @@ export class UserSearchStore
 			userGroup: this.userGroup ? this.userGroup : undefined,
 		};
 	}
-	set locationState(value: UserSearchRouteParams) {
+	set state(value: UserSearchRouteParams) {
 		this.pagination.page = value.page ?? 1;
 		this.pagination.pageSize = value.pageSize ?? 50;
 		this.sort = value.sort ?? UserSortRule.CreatedAsc;
@@ -115,13 +113,11 @@ export class UserSearchStore
 		this.userGroup = value.userGroup ?? '';
 	}
 
-	validateLocationState = (data: any): data is UserSearchRouteParams => {
+	validateState = (data: any): data is UserSearchRouteParams => {
 		return validate(data);
 	};
 
-	onLocationStateChange = (
-		event: StateChangeEvent<UserSearchRouteParams>,
-	): void => {
+	onStateChange = (event: StateChangeEvent<UserSearchRouteParams>): void => {
 		const clearResults = includesAny(clearResultsByQueryKeys, event.keys);
 
 		if (!event.popState && clearResults) this.pagination.goToFirstPage();

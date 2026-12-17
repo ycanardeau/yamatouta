@@ -1,23 +1,17 @@
-import AppRoutes from '@/AppRoutes';
 import { AuthProvider } from '@/AuthProvider';
-import { Compose } from '@/Compose';
-import Header from '@/Header';
-import SideNav from '@/SideNav';
+import { axiosRetry } from '@/axiosRetry';
 import config from '@/config';
 import '@/i18n';
-import '@/icons';
-import { EuiPageTemplate, EuiProvider } from '@elastic/eui';
-import '@elastic/eui/dist/eui_theme_dark.css';
+import { routeTree } from '@/routeTree.gen';
+import { EuiProvider } from '@elastic/eui';
 import createCache from '@emotion/cache';
-import { ScrollToTop } from '@aigamo/route-sphere';
+import { RouterProvider, createRouter } from '@tanstack/react-router';
 import axios from 'axios';
-import axiosRetry from 'axios-retry';
 import React from 'react';
-import { BrowserRouter } from 'react-router-dom';
 
 axios.defaults.baseURL = config.apiEndpoint;
 
-axiosRetry(axios, { retries: 3, retryDelay: axiosRetry.exponentialDelay });
+axiosRetry(axios, { retries: 3 });
 
 // See https://github.com/elastic/eui/issues/5436 and https://elastic.github.io/eui/#/utilities/provider.
 const euiCache = createCache({
@@ -26,25 +20,26 @@ const euiCache = createCache({
 });
 euiCache.compat = true;
 
+const router = createRouter({
+	routeTree,
+	defaultPreload: 'intent',
+	scrollRestoration: true,
+});
+
+// Register the router instance for type safety
+declare module '@tanstack/react-router' {
+	interface Register {
+		router: typeof router;
+	}
+}
+
 const App = (): React.ReactElement => {
 	return (
-		<Compose components={[AuthProvider, BrowserRouter]}>
+		<AuthProvider>
 			<EuiProvider colorMode="dark" cache={euiCache}>
-				<ScrollToTop />
-
-				<Header />
-
-				<EuiPageTemplate panelled restrictWidth>
-					<EuiPageTemplate.Sidebar sticky>
-						<SideNav />
-					</EuiPageTemplate.Sidebar>
-
-					<React.Suspense fallback={null /* TODO */}>
-						<AppRoutes />
-					</React.Suspense>
-				</EuiPageTemplate>
+				<RouterProvider router={router} />
 			</EuiProvider>
-		</Compose>
+		</AuthProvider>
 	);
 };
 

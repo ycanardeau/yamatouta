@@ -67,7 +67,7 @@ const toDto = (row: Row, fields?: ArtistOptionalField[]): IArtistDto => ({
 	artistType: row.artistType,
 	avatarUrl: row.avatarUrl,
 	webLinks: fields?.includes(ArtistOptionalField.WebLinks)
-		? row.webLinks ?? []
+		? (row.webLinks ?? [])
 		: undefined,
 });
 

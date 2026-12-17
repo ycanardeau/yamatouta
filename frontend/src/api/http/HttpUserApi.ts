@@ -38,9 +38,8 @@ export class HttpUserApi implements IUserApi {
 	};
 
 	getCurrent = async (): Promise<IAuthenticatedUserDto> => {
-		const response = await axios.get<IAuthenticatedUserDto>(
-			'/users/get-current',
-		);
+		const response =
+			await axios.get<IAuthenticatedUserDto>('/users/get-current');
 
 		return response.data;
 	};

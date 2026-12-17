@@ -86,7 +86,7 @@ const toWebLinkUrl = (url: string): string =>
 		? url
 		: `https://lapis.nichibun.ac.jp/waka/waka_${
 				url.split('-')[0]
-		  }.html#${url}`;
+			}.html#${url}`;
 
 const toDateString = (unixTime: number): string =>
 	new Date(unixTime * 1000).toISOString();
@@ -158,7 +158,7 @@ const decodeQuotes = async (records: IQuoteRecord[]): Promise<IQuoteRow[]> => {
 									ended: false,
 									relatedWork,
 								},
-						  ]
+							]
 						: [];
 				}),
 				createdAt: toDateString(record.createdAt),

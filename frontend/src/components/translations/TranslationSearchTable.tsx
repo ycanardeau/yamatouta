@@ -36,12 +36,12 @@ import {
 	MoreHorizontalRegular,
 	OpenRegular,
 } from '@fluentui/react-icons';
+import { useNavigate } from '@tanstack/react-router';
 import classNames from 'classnames';
 import { runInAction } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface TranslationSearchTableHeaderProps {
 	store: TranslationSearchStore;
@@ -125,7 +125,9 @@ const TranslationPopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.details(translation));
+							navigate({
+								href: EntryUrlMapper.details(translation),
+							});
 						}}
 					>
 						{t('shared.viewBasicInfo')}
@@ -136,7 +138,9 @@ const TranslationPopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.edit(translation));
+							navigate({
+								href: EntryUrlMapper.edit(translation),
+							});
 						}}
 						disabled={
 							!auth.permissionContext.hasPermission(
@@ -152,7 +156,9 @@ const TranslationPopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.revisions(translation));
+							navigate({
+								href: EntryUrlMapper.revisions(translation),
+							});
 						}}
 						disabled={
 							!auth.permissionContext.hasPermission(

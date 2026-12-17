@@ -52,7 +52,7 @@ export const EntryComboBox = observer(
 									key: store.entry.id.toString(),
 									label: store.entry.name,
 								},
-						  ]
+							]
 						: []
 				}
 				onChange={async (selectedOptions): Promise<void> => {

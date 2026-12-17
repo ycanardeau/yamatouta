@@ -9,8 +9,8 @@ import {
 } from '@/bootstrap/parts';
 import { TranslationStatus, listTranslationsByStatus } from '@/data/database';
 import { useAsync, useNoIndex, usePagination, useTitle } from '@/shared/hooks';
+import { Link, useSearchParams } from '@/shared/router';
 import React from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
 
 // views/translations/unverified.php and reopened.php, with
 // views/translations/reviewTable.php. Editing needs logging in, so the edit

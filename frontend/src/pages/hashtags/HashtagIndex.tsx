@@ -2,7 +2,7 @@ import { HashtagPage } from '@/components/hashtags/HashtagPage';
 import { HashtagSearchTable } from '@/components/hashtags/HashtagSearchTable';
 import { useYamatoutaTitle } from '@/components/useYamatoutaTitle';
 import { HashtagSearchStore } from '@/stores/hashtags/HashtagSearchStore';
-import { useLocationStateStore } from '@aigamo/route-sphere';
+import { useLocationState } from '@aigamo/route-sphere/tanstack-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,7 +13,7 @@ const HashtagIndex = (): React.ReactElement => {
 
 	useYamatoutaTitle(t('shared.hashtags'), ready);
 
-	useLocationStateStore(store);
+	useLocationState(store);
 
 	return (
 		<HashtagPage pageHeaderProps={{ pageTitle: t('shared.hashtags') }}>

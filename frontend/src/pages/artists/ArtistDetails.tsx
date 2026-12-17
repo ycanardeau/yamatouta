@@ -6,8 +6,6 @@ import { ArtistDetailsDto } from '@/dto/ArtistDetailsDto';
 import { IArtistDto } from '@/dto/IArtistDto';
 import { EntryUrlMapper } from '@/models/EntryUrlMapper';
 import { Permission } from '@/models/Permission';
-import ArtistBasicInfo from '@/pages/artists/ArtistBasicInfo';
-import ArtistQuotes from '@/pages/artists/ArtistQuotes';
 import { ArtistDetailsStore } from '@/stores/artists/ArtistDetailsStore';
 import { EuiButton, EuiIcon } from '@elastic/eui';
 import {
@@ -16,10 +14,23 @@ import {
 	InfoRegular,
 	MusicNote2Regular,
 } from '@fluentui/react-icons';
+import { Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+
+const ArtistDetailsStoreContext = React.createContext<
+	ArtistDetailsStore | undefined
+>(undefined);
+
+export const useArtistDetailsStore = (): ArtistDetailsStore => {
+	const store = React.useContext(ArtistDetailsStoreContext);
+
+	if (store === undefined)
+		throw new Error('ArtistDetailsStore is not provided');
+
+	return store;
+};
 
 interface LayoutProps {
 	store: ArtistDetailsStore;
@@ -54,7 +65,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.edit(artist));
+							navigate({ href: EntryUrlMapper.edit(artist) });
 						}}
 						iconType={EditRegular}
 						isDisabled={
@@ -72,7 +83,9 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.revisions(artist));
+							navigate({
+								href: EntryUrlMapper.revisions(artist),
+							});
 						}}
 						iconType={HistoryRegular}
 						isDisabled={
@@ -91,7 +104,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.details(artist));
+							navigate({ href: EntryUrlMapper.details(artist) });
 						},
 						prepend: <EuiIcon type={InfoRegular} />,
 						isSelected: tab === undefined,
@@ -103,7 +116,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(`/artists/${artist.id}/quotes`);
+							navigate({ href: `/artists/${artist.id}/quotes` });
 						},
 						prepend: <EuiIcon type={MusicNote2Regular} />,
 						isSelected: tab === 'quotes',
@@ -112,16 +125,9 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 				],
 			}}
 		>
-			<Routes>
-				<Route
-					path=""
-					element={<ArtistBasicInfo artistDetailsStore={store} />}
-				/>
-				<Route
-					path="quotes"
-					element={<ArtistQuotes artistDetailsStore={store} />}
-				/>
-			</Routes>
+			<ArtistDetailsStoreContext.Provider value={store}>
+				<Outlet />
+			</ArtistDetailsStoreContext.Provider>
 		</ArtistPage>
 	);
 });

@@ -6,8 +6,7 @@ import { IEntryWithIdAndName } from '@/models/IEntryWithIdAndName';
 import { WorkType } from '@/models/works/WorkType';
 
 export interface IWorkDto
-	extends IEntryWithIdAndName,
-		IEntryWithEntryType<EntryType.Work> {
+	extends IEntryWithIdAndName, IEntryWithEntryType<EntryType.Work> {
 	workType: WorkType;
 	webLinks?: IWebLinkDto[];
 	artistLinks?: IArtistLinkDto[];

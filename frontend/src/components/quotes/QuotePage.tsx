@@ -5,8 +5,8 @@ import {
 	EuiPageHeaderProps,
 	EuiPageTemplate,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface QuotePageProps {
 	quote?: IQuoteDto;
@@ -34,7 +34,7 @@ export const QuotePage = ({
 						href: '/quotes',
 						onClick: (e): void => {
 							e.preventDefault();
-							navigate('/quotes');
+							navigate({ href: '/quotes' });
 						},
 					})
 					.concat(
@@ -44,9 +44,11 @@ export const QuotePage = ({
 									href: EntryUrlMapper.details(quote),
 									onClick: (e): void => {
 										e.preventDefault();
-										navigate(EntryUrlMapper.details(quote));
+										navigate({
+											href: EntryUrlMapper.details(quote),
+										});
 									},
-							  }
+								}
 							: [],
 					)}
 			/>

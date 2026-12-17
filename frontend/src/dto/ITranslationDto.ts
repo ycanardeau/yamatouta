@@ -4,8 +4,7 @@ import { EntryType } from '@/models/EntryType';
 import { IEntryWithEntryType } from '@/models/IEntryWithEntryType';
 import { WordCategory } from '@/models/translations/WordCategory';
 
-export interface ITranslationDto
-	extends IEntryWithEntryType<EntryType.Translation> {
+export interface ITranslationDto extends IEntryWithEntryType<EntryType.Translation> {
 	id: number;
 	createdAt: string;
 	headword: string;

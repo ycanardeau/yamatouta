@@ -5,13 +5,13 @@ import { useAuth } from '@/components/useAuth';
 import { useYamatoutaTitle } from '@/components/useYamatoutaTitle';
 import { Permission } from '@/models/Permission';
 import { ArtistSearchStore } from '@/stores/artists/ArtistSearchStore';
-import { useLocationStateStore } from '@aigamo/route-sphere';
+import { useLocationState } from '@aigamo/route-sphere/tanstack-router';
 import { EuiButton, EuiSpacer } from '@elastic/eui';
 import { AddRegular } from '@fluentui/react-icons';
+import { useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 const ArtistIndex = observer((): React.ReactElement => {
 	const { t, ready } = useTranslation();
@@ -20,7 +20,7 @@ const ArtistIndex = observer((): React.ReactElement => {
 
 	useYamatoutaTitle(t('shared.artists'), ready);
 
-	useLocationStateStore(store);
+	useLocationState(store);
 
 	const navigate = useNavigate();
 
@@ -36,7 +36,7 @@ const ArtistIndex = observer((): React.ReactElement => {
 						href="/artists/create"
 						onClick={(e: any): void => {
 							e.preventDefault();
-							navigate('/artists/create');
+							navigate({ href: '/artists/create' });
 						}}
 						isDisabled={
 							!auth.permissionContext.hasPermission(

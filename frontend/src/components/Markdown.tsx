@@ -9,7 +9,7 @@ import {
 	getDefaultEuiMarkdownProcessingPlugins,
 } from '@elastic/eui';
 import React from 'react';
-import visit from 'unist-util-visit';
+import { visit } from 'unist-util-visit';
 
 interface LinkOrTextNode {
 	type: string;
@@ -48,13 +48,13 @@ const validateUrl = (
 	// relative captures both relative paths `/` and protocols `//`
 	const isRelative = url.startsWith('/') || url.startsWith('#');
 	if (isRelative) {
-		return allowRelative;
+		return allowRelative ?? false;
 	}
 
 	try {
 		const parsedUrl = new URL(url);
-		return allowProtocols.indexOf(parsedUrl.protocol) !== -1;
-	} catch (e) {
+		return (allowProtocols ?? []).includes(parsedUrl.protocol);
+	} catch {
 		// failed to parse input as url
 		return false;
 	}
@@ -66,7 +66,6 @@ const markdownLinkValidator = (options: EuiMarkdownLinkValidatorOptions) => {
 		visit(ast, 'link', (_node: unknown) => {
 			const node = _node as LinkOrTextNode;
 
-			// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 			if (!validateUrl(node.url!, options)) {
 				mutateLinkToText(node);
 				return;

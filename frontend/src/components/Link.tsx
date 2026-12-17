@@ -1,6 +1,6 @@
 import { EuiLink, EuiLinkAnchorProps } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 
 type LinkProps = Omit<EuiLinkAnchorProps, 'href' | 'onClick'> & { to: string };
 
@@ -13,7 +13,7 @@ export const Link = ({ to, ...props }: LinkProps): React.ReactElement => {
 			href={to}
 			onClick={(e): void => {
 				e.preventDefault();
-				navigate(to);
+				navigate({ href: to });
 			}}
 		/>
 	);

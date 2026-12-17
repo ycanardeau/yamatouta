@@ -2,8 +2,8 @@ import TranslationTable from '@/bootstrap/TranslationTable';
 import NotFound from '@/bootstrap/pages/NotFound';
 import { getTranslation } from '@/data/database';
 import { useAsync, useTitle } from '@/shared/hooks';
+import { Link, useParams } from '@/shared/router';
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
 
 const truncate = (text: string, width: number): string =>
 	text.length > width ? `${text.slice(0, width - 2)} …` : text;

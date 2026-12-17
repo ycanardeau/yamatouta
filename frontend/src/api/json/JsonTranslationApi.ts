@@ -121,10 +121,10 @@ const toDto = (
 	yamatokotoba: row.yamatokotoba,
 	category: row.category,
 	webLinks: fields?.includes(TranslationOptionalField.WebLinks)
-		? row.webLinks ?? []
+		? (row.webLinks ?? [])
 		: undefined,
 	workLinks: fields?.includes(TranslationOptionalField.WorkLinks)
-		? row.workLinks ?? []
+		? (row.workLinks ?? [])
 		: undefined,
 });
 

@@ -4,7 +4,7 @@ import { useYamatoutaTitle } from '@/components/useYamatoutaTitle';
 import { QuoteSortRule } from '@/models/quotes/QuoteSortRule';
 import { HashtagDetailsStore } from '@/stores/hashtags/HashtagDetailsStore';
 import { QuoteSearchStore } from '@/stores/quotes/QuoteSearchStore';
-import { useLocationStateStore } from '@aigamo/route-sphere';
+import { useLocationState } from '@aigamo/route-sphere/tanstack-router';
 import { EuiSpacer } from '@elastic/eui';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -33,7 +33,7 @@ const HashtagQuotes = ({
 		ready,
 	);
 
-	useLocationStateStore(quoteSearchStore);
+	useLocationState(quoteSearchStore);
 
 	return (
 		<>

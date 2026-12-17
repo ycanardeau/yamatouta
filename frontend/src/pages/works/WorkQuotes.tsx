@@ -4,7 +4,7 @@ import { useYamatoutaTitle } from '@/components/useYamatoutaTitle';
 import { QuoteSortRule } from '@/models/quotes/QuoteSortRule';
 import { QuoteSearchStore } from '@/stores/quotes/QuoteSearchStore';
 import { WorkDetailsStore } from '@/stores/works/WorkDetailsStore';
-import { useLocationStateStore } from '@aigamo/route-sphere';
+import { useLocationState } from '@aigamo/route-sphere/tanstack-router';
 import { EuiSpacer } from '@elastic/eui';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
@@ -33,7 +33,7 @@ const WorkQuotes = observer(
 			ready,
 		);
 
-		useLocationStateStore(quoteSearchStore);
+		useLocationState(quoteSearchStore);
 
 		return (
 			<>

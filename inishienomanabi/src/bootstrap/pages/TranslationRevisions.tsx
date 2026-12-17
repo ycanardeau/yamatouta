@@ -9,8 +9,8 @@ import {
 } from '@/bootstrap/parts';
 import { getTranslation, listRevisions } from '@/data/database';
 import { useAsync, useNoIndex, useTitle } from '@/shared/hooks';
+import { Link, useParams } from '@/shared/router';
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
 
 // views/translations/revisions.php
 const TranslationRevisions = (): React.ReactElement | null => {

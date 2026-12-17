@@ -30,11 +30,11 @@ import {
 	InfoRegular,
 	MoreHorizontalRegular,
 } from '@fluentui/react-icons';
+import { useNavigate } from '@tanstack/react-router';
 import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 const WorkSearchTableHeader = React.memo((): React.ReactElement => {
 	const { t } = useTranslation();
@@ -89,7 +89,7 @@ const WorkPopover = ({ store, work }: WorkPopoverProps): React.ReactElement => {
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.details(work));
+							navigate({ href: EntryUrlMapper.details(work) });
 						}}
 					>
 						{t('shared.viewBasicInfo')}
@@ -100,7 +100,7 @@ const WorkPopover = ({ store, work }: WorkPopoverProps): React.ReactElement => {
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.edit(work));
+							navigate({ href: EntryUrlMapper.edit(work) });
 						}}
 						disabled={
 							!auth.permissionContext.hasPermission(
@@ -116,7 +116,7 @@ const WorkPopover = ({ store, work }: WorkPopoverProps): React.ReactElement => {
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.revisions(work));
+							navigate({ href: EntryUrlMapper.revisions(work) });
 						}}
 						disabled={
 							!auth.permissionContext.hasPermission(

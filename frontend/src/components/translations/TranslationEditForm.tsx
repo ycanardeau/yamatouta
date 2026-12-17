@@ -16,10 +16,10 @@ import {
 	EuiSpacer,
 	useGeneratedHtmlId,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface TranslationEditFormProps {
 	translation?: TranslationEditDto;
@@ -47,7 +47,7 @@ export const TranslationEditForm = observer(
 
 						const translation = await store.submit();
 
-						navigate(EntryUrlMapper.details(translation));
+						navigate({ href: EntryUrlMapper.details(translation) });
 					}}
 				>
 					<EuiFormRow label={t('translations.headword')}>
@@ -141,11 +141,11 @@ export const TranslationEditForm = observer(
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(
-								translation
+							navigate({
+								href: translation
 									? EntryUrlMapper.details(translation)
 									: '/translations',
-							);
+							});
 						}}
 					>
 						{t('shared.cancel')}

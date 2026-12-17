@@ -5,8 +5,7 @@ import { IEntryWithIdAndName } from '@/models/IEntryWithIdAndName';
 import { ArtistType } from '@/models/artists/ArtistType';
 
 export interface IArtistDto
-	extends IEntryWithIdAndName,
-		IEntryWithEntryType<EntryType.Artist> {
+	extends IEntryWithIdAndName, IEntryWithEntryType<EntryType.Artist> {
 	artistType: ArtistType;
 	avatarUrl?: string;
 	webLinks?: IWebLinkDto[];

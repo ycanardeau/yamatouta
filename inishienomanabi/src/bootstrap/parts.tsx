@@ -1,7 +1,7 @@
 import { Tag, User, profileImageUrl } from '@/data/database';
 import { japaneseCaption, yamatokotobaCaption } from '@/shared/constants';
+import { Link, useLocation, useSearchParams } from '@/shared/router';
 import React from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
 
 // `2015-02-14 00:53:51` as `2015-02-14 00:53`, like date('Y-m-d H:i').
 export const formatDate = (date: string | null): string =>

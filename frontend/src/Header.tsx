@@ -4,8 +4,8 @@ import {
 	EuiHeaderSection,
 	EuiHeaderSectionItem,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 
 const Header = (): React.ReactElement => {
 	const navigate = useNavigate();
@@ -13,14 +13,14 @@ const Header = (): React.ReactElement => {
 	return (
 		<EuiHeader position="fixed">
 			<EuiHeaderSection grow={false}>
-				<EuiHeaderSectionItem border="right">
+				<EuiHeaderSectionItem>
 					<EuiHeaderLink
 						href="/"
 						onClick={(
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate('/');
+							navigate({ href: '/' });
 						}}
 					>
 						やまとうた

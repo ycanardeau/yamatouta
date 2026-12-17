@@ -4,7 +4,7 @@ import { WorkSortRule } from '@/models/works/WorkSortRule';
 import { WorkType } from '@/models/works/WorkType';
 import { PaginationStore } from '@/stores/PaginationStore';
 import {
-	LocationStateStore,
+	IStateStore,
 	StateChangeEvent,
 	includesAny,
 } from '@aigamo/route-sphere';
@@ -34,9 +34,7 @@ const clearResultsByQueryKeys: (keyof WorkSearchRouteParams)[] = [
 	'workType',
 ];
 
-export class WorkSearchStore
-	implements LocationStateStore<WorkSearchRouteParams>
-{
+export class WorkSearchStore implements IStateStore<WorkSearchRouteParams> {
 	readonly pagination = new PaginationStore({ pageSize: 50 });
 	@observable works: IWorkDto[] = [];
 	@observable sort = WorkSortRule.UpdatedDesc;
@@ -98,7 +96,7 @@ export class WorkSearchStore
 		}
 	};
 
-	@computed.struct get locationState(): WorkSearchRouteParams {
+	@computed.struct get state(): WorkSearchRouteParams {
 		return {
 			page: this.pagination.page,
 			pageSize: this.pagination.pageSize,
@@ -107,7 +105,7 @@ export class WorkSearchStore
 			workType: this.workType ? this.workType : undefined,
 		};
 	}
-	set locationState(value: WorkSearchRouteParams) {
+	set state(value: WorkSearchRouteParams) {
 		this.pagination.page = value.page ?? 1;
 		this.pagination.pageSize = value.pageSize ?? 50;
 		this.sort = value.sort ?? WorkSortRule.UpdatedDesc;
@@ -115,13 +113,11 @@ export class WorkSearchStore
 		this.workType = value.workType ?? '';
 	}
 
-	validateLocationState = (data: any): data is WorkSearchRouteParams => {
+	validateState = (data: any): data is WorkSearchRouteParams => {
 		return validate(data);
 	};
 
-	onLocationStateChange = (
-		event: StateChangeEvent<WorkSearchRouteParams>,
-	): void => {
+	onStateChange = (event: StateChangeEvent<WorkSearchRouteParams>): void => {
 		const clearResults = includesAny(clearResultsByQueryKeys, event.keys);
 
 		if (!event.popState && clearResults) this.pagination.goToFirstPage();

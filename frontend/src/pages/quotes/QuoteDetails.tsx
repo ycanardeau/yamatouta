@@ -6,7 +6,6 @@ import { IQuoteDto } from '@/dto/IQuoteDto';
 import { QuoteDetailsDto } from '@/dto/QuoteDetailsDto';
 import { EntryUrlMapper } from '@/models/EntryUrlMapper';
 import { Permission } from '@/models/Permission';
-import QuoteBasicInfo from '@/pages/quotes/QuoteBasicInfo';
 import { QuoteDetailsStore } from '@/stores/quotes/QuoteDetailsStore';
 import { EuiButton, EuiIcon } from '@elastic/eui';
 import {
@@ -14,10 +13,23 @@ import {
 	HistoryRegular,
 	InfoRegular,
 } from '@fluentui/react-icons';
+import { Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+
+const QuoteDetailsStoreContext = React.createContext<
+	QuoteDetailsStore | undefined
+>(undefined);
+
+export const useQuoteDetailsStore = (): QuoteDetailsStore => {
+	const store = React.useContext(QuoteDetailsStoreContext);
+
+	if (store === undefined)
+		throw new Error('QuoteDetailsStore is not provided');
+
+	return store;
+};
 
 interface LayoutProps {
 	store: QuoteDetailsStore;
@@ -55,7 +67,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.edit(quote));
+							navigate({ href: EntryUrlMapper.edit(quote) });
 						}}
 						iconType={EditRegular}
 						isDisabled={
@@ -73,7 +85,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.revisions(quote));
+							navigate({ href: EntryUrlMapper.revisions(quote) });
 						}}
 						iconType={HistoryRegular}
 						isDisabled={
@@ -92,7 +104,7 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.details(quote));
+							navigate({ href: EntryUrlMapper.details(quote) });
 						},
 						prepend: <EuiIcon type={InfoRegular} />,
 						isSelected: tab === undefined,
@@ -101,9 +113,9 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 				],
 			}}
 		>
-			<Routes>
-				<Route path="" element={<QuoteBasicInfo quote={quote} />} />
-			</Routes>
+			<QuoteDetailsStoreContext.Provider value={store}>
+				<Outlet />
+			</QuoteDetailsStoreContext.Provider>
 		</QuotePage>
 	);
 });

@@ -1,5 +1,5 @@
+import { Link, Outlet } from '@/shared/router';
 import React from 'react';
-import { Link, Outlet } from 'react-router-dom';
 
 const Dropdown = ({
 	label,
@@ -43,7 +43,11 @@ const Dropdown = ({
 	);
 };
 
-const Layout = (): React.ReactElement => {
+const Layout = ({
+	children,
+}: {
+	children?: React.ReactNode;
+}): React.ReactElement => {
 	const [collapsed, setCollapsed] = React.useState(true);
 
 	return (
@@ -162,7 +166,7 @@ const Layout = (): React.ReactElement => {
 					</form>
 				</div>
 			</div>
-			<Outlet />
+			{children ?? <Outlet />}
 			<hr />
 			<div className="footer">
 				<p>

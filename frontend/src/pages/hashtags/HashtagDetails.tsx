@@ -3,13 +3,25 @@ import { useHashtagDetails } from '@/components/hashtags/useHashtagDetails';
 import { useYamatoutaTitle } from '@/components/useYamatoutaTitle';
 import { HashtagDetailsDto } from '@/dto/HashtagDetailsDto';
 import { IHashtagDto } from '@/dto/IHashtagDto';
-import HashtagQuotes from '@/pages/hashtags/HashtagQuotes';
 import { HashtagDetailsStore } from '@/stores/hashtags/HashtagDetailsStore';
 import { EuiIcon } from '@elastic/eui';
 import { InfoRegular, MusicNote2Regular } from '@fluentui/react-icons';
+import { Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+
+const HashtagDetailsStoreContext = React.createContext<
+	HashtagDetailsStore | undefined
+>(undefined);
+
+export const useHashtagDetailsStore = (): HashtagDetailsStore => {
+	const store = React.useContext(HashtagDetailsStoreContext);
+
+	if (store === undefined)
+		throw new Error('HashtagDetailsStore is not provided');
+
+	return store;
+};
 
 interface LayoutProps {
 	store: HashtagDetailsStore;
@@ -41,9 +53,9 @@ const Layout = ({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(
-								`/hashtags/${encodeURIComponent(hashtagName)}`,
-							);
+							navigate({
+								href: `/hashtags/${encodeURIComponent(hashtagName)}`,
+							});
 						},
 						prepend: <EuiIcon type={InfoRegular} />,
 						isSelected: tab === undefined,
@@ -57,11 +69,11 @@ const Layout = ({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(
-								`/hashtags/${encodeURIComponent(
+							navigate({
+								href: `/hashtags/${encodeURIComponent(
 									hashtagName,
 								)}/quotes`,
-							);
+							});
 						},
 						prepend: <EuiIcon type={MusicNote2Regular} />,
 						isSelected: tab === 'quotes',
@@ -70,13 +82,9 @@ const Layout = ({ store }: LayoutProps): React.ReactElement => {
 				],
 			}}
 		>
-			<Routes>
-				<Route path="" element={<></>} />
-				<Route
-					path="quotes"
-					element={<HashtagQuotes hashtagDetailsStore={store} />}
-				/>
-			</Routes>
+			<HashtagDetailsStoreContext.Provider value={store}>
+				<Outlet />
+			</HashtagDetailsStoreContext.Provider>
 		</HashtagPage>
 	);
 };

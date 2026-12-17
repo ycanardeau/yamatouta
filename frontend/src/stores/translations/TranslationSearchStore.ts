@@ -4,7 +4,7 @@ import { TranslationSortRule } from '@/models/translations/TranslationSortRule';
 import { WordCategory } from '@/models/translations/WordCategory';
 import { PaginationStore } from '@/stores/PaginationStore';
 import {
-	LocationStateStore,
+	IStateStore,
 	StateChangeEvent,
 	includesAny,
 } from '@aigamo/route-sphere';
@@ -34,9 +34,7 @@ const clearResultsByQueryKeys: (keyof TranslationSearchRouteParams)[] = [
 	'category',
 ];
 
-export class TranslationSearchStore
-	implements LocationStateStore<TranslationSearchRouteParams>
-{
+export class TranslationSearchStore implements IStateStore<TranslationSearchRouteParams> {
 	readonly pagination = new PaginationStore({ pageSize: 50 });
 	@observable translations: ITranslationDto[] = [];
 	@observable sort = TranslationSortRule.HeadwordAsc;
@@ -126,7 +124,7 @@ export class TranslationSearchStore
 		}
 	};
 
-	@computed.struct get locationState(): TranslationSearchRouteParams {
+	@computed.struct get state(): TranslationSearchRouteParams {
 		return {
 			page: this.pagination.page,
 			pageSize: this.pagination.pageSize,
@@ -135,7 +133,7 @@ export class TranslationSearchStore
 			category: this.category ? this.category : undefined,
 		};
 	}
-	set locationState(value: TranslationSearchRouteParams) {
+	set state(value: TranslationSearchRouteParams) {
 		this.pagination.page = value.page ?? 1;
 		this.pagination.pageSize = value.pageSize ?? 50;
 		this.sort = value.sort ?? TranslationSortRule.HeadwordAsc;
@@ -143,13 +141,11 @@ export class TranslationSearchStore
 		this.category = value.category ?? '';
 	}
 
-	validateLocationState = (
-		data: any,
-	): data is TranslationSearchRouteParams => {
+	validateState = (data: any): data is TranslationSearchRouteParams => {
 		return validate(data);
 	};
 
-	onLocationStateChange = (
+	onStateChange = (
 		event: StateChangeEvent<TranslationSearchRouteParams>,
 	): void => {
 		const clearResults = includesAny(clearResultsByQueryKeys, event.keys);

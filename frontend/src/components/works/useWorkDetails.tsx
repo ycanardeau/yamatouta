@@ -1,13 +1,13 @@
 import { workApi } from '@/api/workApi';
 import { IWorkDto } from '@/dto/IWorkDto';
 import { WorkOptionalField } from '@/models/works/WorkOptionalField';
+import { useParams } from '@tanstack/react-router';
 import React from 'react';
-import { useParams } from 'react-router-dom';
 
 export const useWorkDetails = <T,>(
 	factory: (work: IWorkDto) => T,
 ): [T | undefined] => {
-	const { id } = useParams();
+	const { id } = useParams({ strict: false });
 
 	const [work, setWork] = React.useState<T>();
 

@@ -3,7 +3,7 @@ import { UserPage } from '@/components/users/UserPage';
 import { UserSearchOptions } from '@/components/users/UserSearchOptions';
 import UserSearchTable from '@/components/users/UserSearchTable';
 import { UserSearchStore } from '@/stores/users/UserSearchStore';
-import { useLocationStateStore } from '@aigamo/route-sphere';
+import { useLocationState } from '@aigamo/route-sphere/tanstack-router';
 import { EuiSpacer } from '@elastic/eui';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
@@ -16,7 +16,7 @@ const UserIndex = observer((): React.ReactElement => {
 
 	useYamatoutaTitle(t('shared.users'), ready);
 
-	useLocationStateStore(store);
+	useLocationState(store);
 
 	return (
 		<UserPage pageHeaderProps={{ pageTitle: t('shared.users') }}>

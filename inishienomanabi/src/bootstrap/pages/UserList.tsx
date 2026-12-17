@@ -7,8 +7,8 @@ import {
 } from '@/bootstrap/parts';
 import { listUsers } from '@/data/database';
 import { useAsync, useNoIndex, usePagination, useTitle } from '@/shared/hooks';
+import { Link } from '@/shared/router';
 import React from 'react';
-import { Link } from 'react-router-dom';
 
 // The page size of the users page was fixed.
 const pageSize = 20;

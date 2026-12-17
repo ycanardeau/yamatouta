@@ -17,10 +17,10 @@ import {
 	EuiSpacer,
 	useGeneratedHtmlId,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface QuoteEditFormProps {
 	quote?: QuoteEditDto;
@@ -46,7 +46,7 @@ export const QuoteEditForm = observer(
 
 						const quote = await store.submit();
 
-						navigate(EntryUrlMapper.details(quote));
+						navigate({ href: EntryUrlMapper.details(quote) });
 					}}
 				>
 					<EuiFormRow label={t('quotes.quote')} fullWidth>
@@ -112,11 +112,11 @@ export const QuoteEditForm = observer(
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(
-								quote
+							navigate({
+								href: quote
 									? EntryUrlMapper.details(quote)
 									: '/quotes',
-							);
+							});
 						}}
 					>
 						{t('shared.cancel')}

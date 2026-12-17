@@ -1,6 +1,6 @@
 import { getRandomWord } from '@/data/database';
+import { useParams, useSearchParams } from '@/shared/router';
 import React from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
 
 // On inishienomanabi.net, searching had already been moved to yamatouta.net.
 const yamatoutaUrl = (params: Record<string, string>): string =>
@@ -20,8 +20,8 @@ export const SearchRedirect = (): null => {
 	useRedirect(async () =>
 		yamatoutaUrl({
 			query: searchParams.has('random-select')
-				? (await getRandomWord()) ?? ''
-				: searchParams.get('q') ?? '',
+				? ((await getRandomWord()) ?? '')
+				: (searchParams.get('q') ?? ''),
 		}),
 	);
 

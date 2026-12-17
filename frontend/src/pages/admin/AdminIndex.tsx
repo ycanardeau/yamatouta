@@ -1,4 +1,5 @@
 import { adminApi } from '@/api/adminApi';
+import { RedirectToHome } from '@/components/RedirectToHome';
 import { useAuth } from '@/components/useAuth';
 import { useYamatoutaTitle } from '@/components/useYamatoutaTitle';
 import {
@@ -14,7 +15,6 @@ import {
 } from '@fluentui/react-icons';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate } from 'react-router-dom';
 
 const AdminIndex = (): React.ReactElement => {
 	const { t, ready } = useTranslation();
@@ -59,7 +59,7 @@ const AdminIndex = (): React.ReactElement => {
 			</EuiListGroup>
 		</EuiPageTemplate.Section>
 	) : (
-		<Navigate to="/" replace />
+		<RedirectToHome />
 	);
 };
 

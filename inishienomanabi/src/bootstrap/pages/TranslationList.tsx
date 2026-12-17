@@ -2,8 +2,8 @@ import Pagination from '@/bootstrap/Pagination';
 import TranslationTable from '@/bootstrap/TranslationTable';
 import { listTranslations } from '@/data/database';
 import { useAsync, usePagination, useTitle } from '@/shared/hooks';
+import { useSearchParams } from '@/shared/router';
 import React from 'react';
-import { useSearchParams } from 'react-router-dom';
 
 // views/translations/list.php
 const TranslationList = (): React.ReactElement => {

@@ -20,10 +20,10 @@ export const by =
 			typeof x === 'string' && typeof y === 'string'
 				? compareStrings(x, y)
 				: x < y
-				? -1
-				: x > y
-				? 1
-				: 0;
+					? -1
+					: x > y
+						? 1
+						: 0;
 		return order === 'asc' ? result : -result;
 	};
 

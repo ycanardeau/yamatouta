@@ -13,10 +13,10 @@ import {
 	EuiSpacer,
 	useGeneratedHtmlId,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface ArtistEditFormProps {
 	artist?: ArtistEditDto;
@@ -42,7 +42,7 @@ export const ArtistEditForm = observer(
 
 						const artist = await store.submit();
 
-						navigate(EntryUrlMapper.details(artist));
+						navigate({ href: EntryUrlMapper.details(artist) });
 					}}
 				>
 					<EuiFormRow label={t('artists.name')}>
@@ -101,11 +101,11 @@ export const ArtistEditForm = observer(
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(
-								artist
+							navigate({
+								href: artist
 									? EntryUrlMapper.details(artist)
 									: '/artists',
-							);
+							});
 						}}
 					>
 						{t('shared.cancel')}

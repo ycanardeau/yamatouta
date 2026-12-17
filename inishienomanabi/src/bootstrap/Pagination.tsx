@@ -1,5 +1,5 @@
+import { Link, useLocation, useSearchParams } from '@/shared/router';
 import React from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
 
 // views/pagination.php
 const Pagination = ({

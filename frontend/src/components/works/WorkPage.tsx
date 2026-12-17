@@ -5,8 +5,8 @@ import {
 	EuiPageHeaderProps,
 	EuiPageTemplate,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface WorkPageProps {
 	work?: IWorkDto;
@@ -34,7 +34,7 @@ export const WorkPage = ({
 						href: '/works',
 						onClick: (e): void => {
 							e.preventDefault();
-							navigate('/works');
+							navigate({ href: '/works' });
 						},
 					})
 					.concat(
@@ -44,9 +44,11 @@ export const WorkPage = ({
 									href: EntryUrlMapper.details(work),
 									onClick: (e): void => {
 										e.preventDefault();
-										navigate(EntryUrlMapper.details(work));
+										navigate({
+											href: EntryUrlMapper.details(work),
+										});
 									},
-							  }
+								}
 							: [],
 					)}
 			/>

@@ -5,13 +5,13 @@ import { useAuth } from '@/components/useAuth';
 import { useYamatoutaTitle } from '@/components/useYamatoutaTitle';
 import { Permission } from '@/models/Permission';
 import { QuoteSearchStore } from '@/stores/quotes/QuoteSearchStore';
-import { useLocationStateStore } from '@aigamo/route-sphere';
+import { useLocationState } from '@aigamo/route-sphere/tanstack-router';
 import { EuiButton, EuiSpacer } from '@elastic/eui';
 import { AddRegular } from '@fluentui/react-icons';
+import { useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 const QuoteIndex = observer((): React.ReactElement => {
 	const { t, ready } = useTranslation();
@@ -20,7 +20,7 @@ const QuoteIndex = observer((): React.ReactElement => {
 
 	useYamatoutaTitle(t('shared.quotes'), ready);
 
-	useLocationStateStore(store);
+	useLocationState(store);
 
 	const auth = useAuth();
 
@@ -36,7 +36,7 @@ const QuoteIndex = observer((): React.ReactElement => {
 						href="/quotes/create"
 						onClick={(e: any): void => {
 							e.preventDefault();
-							navigate('/quotes/create');
+							navigate({ href: '/quotes/create' });
 						}}
 						isDisabled={
 							!auth.permissionContext.hasPermission(

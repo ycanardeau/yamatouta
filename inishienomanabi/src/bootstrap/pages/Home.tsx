@@ -12,8 +12,8 @@ import {
 	yamatokotobaCaption,
 } from '@/shared/constants';
 import { useAsync, useTitle } from '@/shared/hooks';
+import { Link } from '@/shared/router';
 import React from 'react';
-import { Link } from 'react-router-dom';
 
 // views/translations/index.php
 const Home = (): React.ReactElement => {

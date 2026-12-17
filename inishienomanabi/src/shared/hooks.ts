@@ -1,6 +1,6 @@
 import { pageTitle } from '@/shared/constants';
+import { useSearchParams } from '@/shared/router';
 import React from 'react';
-import { useSearchParams } from 'react-router-dom';
 
 // Returns undefined until the promise resolves.
 export const useAsync = <T>(

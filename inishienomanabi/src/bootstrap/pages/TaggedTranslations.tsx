@@ -3,8 +3,8 @@ import TranslationTable from '@/bootstrap/TranslationTable';
 import { PageCount, TagList, taggedUrl } from '@/bootstrap/parts';
 import { listRelatedTags, listTranslationsByTag } from '@/data/database';
 import { useAsync, usePagination, useTitle } from '@/shared/hooks';
+import { Link, Navigate, useParams, useSearchParams } from '@/shared/router';
 import React from 'react';
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 
 // views/translations/tagged.php
 const TaggedTranslations = (): React.ReactElement => {

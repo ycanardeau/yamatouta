@@ -4,9 +4,9 @@ import {
 	EuiPageHeaderProps,
 	EuiPageTemplate,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface HashtagPageProps {
 	hashtag?: IHashtagDto;
@@ -34,7 +34,7 @@ export const HashtagPage = ({
 						href: '/hashtags',
 						onClick: (e): void => {
 							e.preventDefault();
-							navigate('/hashtags');
+							navigate({ href: '/hashtags' });
 						},
 					})
 					.concat(
@@ -46,13 +46,13 @@ export const HashtagPage = ({
 									)}`,
 									onClick: (e): void => {
 										e.preventDefault();
-										navigate(
-											`/hashtags/${encodeURIComponent(
+										navigate({
+											href: `/hashtags/${encodeURIComponent(
 												hashtag.name,
 											)}`,
-										);
+										});
 									},
-							  }
+								}
 							: [],
 					)}
 			/>

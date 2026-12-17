@@ -4,7 +4,7 @@ import { QuoteSortRule } from '@/models/quotes/QuoteSortRule';
 import { QuoteType } from '@/models/quotes/QuoteType';
 import { PaginationStore } from '@/stores/PaginationStore';
 import {
-	LocationStateStore,
+	IStateStore,
 	StateChangeEvent,
 	includesAny,
 } from '@aigamo/route-sphere';
@@ -34,9 +34,7 @@ const clearResultsByQueryKeys: (keyof QuoteSearchRouteParams)[] = [
 	'quoteType',
 ];
 
-export class QuoteSearchStore
-	implements LocationStateStore<QuoteSearchRouteParams>
-{
+export class QuoteSearchStore implements IStateStore<QuoteSearchRouteParams> {
 	readonly pagination = new PaginationStore({ pageSize: 50 });
 	@observable quotes: IQuoteDto[] = [];
 	@observable sort: QuoteSortRule;
@@ -106,7 +104,7 @@ export class QuoteSearchStore
 		}
 	};
 
-	@computed.struct get locationState(): QuoteSearchRouteParams {
+	@computed.struct get state(): QuoteSearchRouteParams {
 		return {
 			page: this.pagination.page,
 			pageSize: this.pagination.pageSize,
@@ -115,7 +113,7 @@ export class QuoteSearchStore
 			quoteType: this.quoteType ? this.quoteType : undefined,
 		};
 	}
-	set locationState(value: QuoteSearchRouteParams) {
+	set state(value: QuoteSearchRouteParams) {
 		this.pagination.page = value.page ?? 1;
 		this.pagination.pageSize = value.pageSize ?? 50;
 		this.sort = value.sort ?? this.defaultSort;
@@ -123,13 +121,11 @@ export class QuoteSearchStore
 		this.quoteType = value.quoteType ?? '';
 	}
 
-	validateLocationState = (data: any): data is QuoteSearchRouteParams => {
+	validateState = (data: any): data is QuoteSearchRouteParams => {
 		return validate(data);
 	};
 
-	onLocationStateChange = (
-		event: StateChangeEvent<QuoteSearchRouteParams>,
-	): void => {
+	onStateChange = (event: StateChangeEvent<QuoteSearchRouteParams>): void => {
 		const clearResults = includesAny(clearResultsByQueryKeys, event.keys);
 
 		if (!event.popState && clearResults) this.pagination.goToFirstPage();

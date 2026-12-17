@@ -5,8 +5,8 @@ import {
 	EuiPageHeaderProps,
 	EuiPageTemplate,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface TranslationPageProps {
 	translation?: ITranslationDto;
@@ -34,7 +34,7 @@ export const TranslationPage = ({
 						href: '/translations',
 						onClick: (e): void => {
 							e.preventDefault();
-							navigate('/translations');
+							navigate({ href: '/translations' });
 						},
 					})
 					.concat(
@@ -44,11 +44,13 @@ export const TranslationPage = ({
 									href: EntryUrlMapper.details(translation),
 									onClick: (e): void => {
 										e.preventDefault();
-										navigate(
-											EntryUrlMapper.details(translation),
-										);
+										navigate({
+											href: EntryUrlMapper.details(
+												translation,
+											),
+										});
 									},
-							  }
+								}
 							: [],
 					)}
 			/>

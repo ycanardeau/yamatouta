@@ -26,9 +26,9 @@ import {
 	SignOutRegular,
 	TranslateRegular,
 } from '@fluentui/react-icons';
+import { useLocation, useNavigate } from '@tanstack/react-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useNavigate } from 'react-router-dom';
 
 const SideNav = (): React.ReactElement => {
 	const { t } = useTranslation();
@@ -63,7 +63,7 @@ const SideNav = (): React.ReactElement => {
 							href: '/translations',
 							onClick: (e): void => {
 								e.preventDefault();
-								navigate('/translations');
+								navigate({ href: '/translations' });
 							},
 							isSelected: tab === 'translations',
 						},
@@ -74,7 +74,7 @@ const SideNav = (): React.ReactElement => {
 							href: '/quotes',
 							onClick: (e): void => {
 								e.preventDefault();
-								navigate('/quotes');
+								navigate({ href: '/quotes' });
 							},
 							isSelected: tab === 'quotes',
 						},
@@ -85,7 +85,7 @@ const SideNav = (): React.ReactElement => {
 							href: '/hashtags',
 							onClick: (e): void => {
 								e.preventDefault();
-								navigate('/hashtags');
+								navigate({ href: '/hashtags' });
 							},
 							isSelected: tab === 'hashtags',
 						},
@@ -96,7 +96,7 @@ const SideNav = (): React.ReactElement => {
 							href: '/artists',
 							onClick: (e): void => {
 								e.preventDefault();
-								navigate('/artists');
+								navigate({ href: '/artists' });
 							},
 							isSelected: tab === 'artists',
 						},
@@ -107,7 +107,7 @@ const SideNav = (): React.ReactElement => {
 							href: '/works',
 							onClick: (e): void => {
 								e.preventDefault();
-								navigate('/works');
+								navigate({ href: '/works' });
 							},
 							isSelected: tab === 'works',
 						},
@@ -118,7 +118,7 @@ const SideNav = (): React.ReactElement => {
 							href: '/users',
 							onClick: (e): void => {
 								e.preventDefault();
-								navigate('/users');
+								navigate({ href: '/users' });
 							},
 							isSelected: tab === 'users',
 						},
@@ -132,10 +132,10 @@ const SideNav = (): React.ReactElement => {
 								href: '/admin',
 								onClick: (e): void => {
 									e.preventDefault();
-									navigate('/admin');
+									navigate({ href: '/admin' });
 								},
 								isSelected: tab === 'admin',
-						  }
+							}
 						: [],
 				),
 			},
@@ -158,7 +158,7 @@ const SideNav = (): React.ReactElement => {
 											href: '/settings',
 											onClick: (e): void => {
 												e.preventDefault();
-												navigate('/settings');
+												navigate({ href: '/settings' });
 											},
 											isSelected: tab === 'settings',
 										},
@@ -180,10 +180,10 @@ const SideNav = (): React.ReactElement => {
 														'isAuthenticated',
 													);
 
-													navigate('/');
+													navigate({ href: '/' });
 												},
 										},
-								  ]
+									]
 								: [
 										{
 											icon: (
@@ -209,9 +209,9 @@ const SideNav = (): React.ReactElement => {
 											disabled:
 												config.disableAccountCreation,
 										},
-								  ],
+									],
 						},
-				  ] as EuiSideNavItemType<any>[])),
+					] as EuiSideNavItemType<any>[])),
 			{
 				name: t('shared.community'),
 				id: htmlIdGenerator()(),
@@ -238,7 +238,7 @@ const SideNav = (): React.ReactElement => {
 								id: htmlIdGenerator()(),
 								href: config.discordInvitationLink,
 								target: '_blank',
-						  }
+							}
 						: [],
 				),
 			},

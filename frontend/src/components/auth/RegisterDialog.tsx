@@ -56,7 +56,7 @@ export const RegisterDialog = observer(
 							<EuiFieldText
 								compressed
 								name="email"
-								icon="email"
+								icon="mail"
 								value={store.email}
 								onChange={(e): void =>
 									store.setEmail(e.target.value)

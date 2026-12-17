@@ -1,13 +1,13 @@
 import { quoteApi } from '@/api/quoteApi';
 import { IQuoteDto } from '@/dto/IQuoteDto';
 import { QuoteOptionalField } from '@/models/quotes/QuoteOptionalField';
+import { useParams } from '@tanstack/react-router';
 import React from 'react';
-import { useParams } from 'react-router-dom';
 
 export const useQuoteDetails = <T,>(
 	factory: (quote: IQuoteDto) => T,
 ): [T | undefined] => {
-	const { id } = useParams();
+	const { id } = useParams({ strict: false });
 
 	const [quote, setQuote] = React.useState<T>();
 

@@ -1,3 +1,4 @@
+import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import Ajv from 'ajv';
 import ajvGenerate from 'ajv/dist/standalone';
@@ -5,7 +6,7 @@ import fs from 'fs';
 import { join, resolve } from 'path';
 import { PluginOption, defineConfig } from 'vite';
 
-const schemas = resolve(__dirname, 'schemas');
+const schemas = resolve(import.meta.dirname, 'schemas');
 
 // https://github.com/ajv-validator/ajv/issues/406#issuecomment-1015785863
 const jsonSchemaValidator = (): PluginOption => {
@@ -13,7 +14,7 @@ const jsonSchemaValidator = (): PluginOption => {
 		name: 'rollup-plugin-ajv-validator',
 		resolveId: (source) =>
 			source.indexOf('.jsonschema') === -1 ? null : source,
-		load: async (id) => {
+		load: async (id): Promise<string | null> => {
 			if (id.indexOf('.jsonschema') === -1) return null;
 
 			const schemaFile = id.replace(/\.jsonschema$/, '.schema.json');
@@ -47,10 +48,18 @@ const jsonSchemaValidator = (): PluginOption => {
 export default defineConfig({
 	resolve: {
 		alias: {
-			'@': resolve(__dirname, './src'),
+			'@': resolve(import.meta.dirname, './src'),
 		},
 	},
-	plugins: [react(), jsonSchemaValidator()],
+	plugins: [
+		// '@tanstack/router-plugin' must be passed before '@vitejs/plugin-react'.
+		tanstackRouter({
+			target: 'react',
+			autoCodeSplitting: true,
+		}),
+		react(),
+		jsonSchemaValidator(),
+	],
 	server: {
 		proxy: {
 			'/api': {
@@ -62,9 +71,5 @@ export default defineConfig({
 	build: {
 		// https://vitejs.dev/guide/backend-integration.html#backend-integration
 		manifest: true,
-		// https://github.com/elastic/eui/issues/5463#issuecomment-1107665339
-		dynamicImportVarsOptions: {
-			exclude: [],
-		},
 	},
 });

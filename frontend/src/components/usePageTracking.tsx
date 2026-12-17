@@ -1,7 +1,7 @@
 // Code from: https://github.com/VocaDB/vocadb/blob/765cc0b573411cf1f6436b3e4a1043dff9a66402/VocaDbWeb/Scripts/Components/usePageTracking.ts
+import { useLocation } from '@tanstack/react-router';
 import React from 'react';
 import ReactGA from 'react-ga4';
-import { useLocation } from 'react-router-dom';
 
 // Captures pageviews as a new page is loaded.
 // The call to usePageTracking must go after useTitle.
@@ -15,7 +15,7 @@ export const usePageTracking = (ready: boolean): void => {
 
 		ReactGA.send({
 			hitType: 'pageview',
-			page: `${location.pathname}${location.search}`,
+			page: `${location.pathname}${location.searchStr}`,
 		});
-	}, [ready, location.pathname, location.search]);
+	}, [ready, location.pathname, location.searchStr]);
 };

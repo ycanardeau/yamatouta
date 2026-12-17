@@ -7,6 +7,9 @@ on:
     branches: ["main"]
     paths:
       - "frontend/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
       - ".github/workflows/pages-yamatouta.yaml"
   workflow_dispatch:
 
@@ -25,18 +28,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.1
+
       - name: Setup Node
         uses: actions/setup-node@v7.1.0
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: ./frontend/package-lock.json
+          cache: pnpm
+          cache-dependency-path: ./pnpm-lock.yaml
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build packages
-        run: npm run build:static
+        run: pnpm run build:static
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v4.1.3

@@ -6,7 +6,6 @@ import { ITranslationDto } from '@/dto/ITranslationDto';
 import { TranslationDetailsDto } from '@/dto/TranslationDetailsDto';
 import { EntryUrlMapper } from '@/models/EntryUrlMapper';
 import { Permission } from '@/models/Permission';
-import TranslationBasicInfo from '@/pages/translations/TranslationBasicInfo';
 import { TranslationDetailsStore } from '@/stores/translations/TranslationDetailsStore';
 import { EuiButton, EuiIcon } from '@elastic/eui';
 import {
@@ -14,10 +13,23 @@ import {
 	HistoryRegular,
 	InfoRegular,
 } from '@fluentui/react-icons';
+import { Outlet, useLocation, useNavigate } from '@tanstack/react-router';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+
+const TranslationDetailsStoreContext = React.createContext<
+	TranslationDetailsStore | undefined
+>(undefined);
+
+export const useTranslationDetailsStore = (): TranslationDetailsStore => {
+	const store = React.useContext(TranslationDetailsStoreContext);
+
+	if (store === undefined)
+		throw new Error('TranslationDetailsStore is not provided');
+
+	return store;
+};
 
 interface LayoutProps {
 	store: TranslationDetailsStore;
@@ -58,7 +70,9 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.edit(translation));
+							navigate({
+								href: EntryUrlMapper.edit(translation),
+							});
 						}}
 						iconType={EditRegular}
 						isDisabled={
@@ -76,7 +90,9 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.revisions(translation));
+							navigate({
+								href: EntryUrlMapper.revisions(translation),
+							});
 						}}
 						iconType={HistoryRegular}
 						isDisabled={
@@ -95,7 +111,9 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 							e: React.MouseEvent<HTMLAnchorElement>,
 						): void => {
 							e.preventDefault();
-							navigate(EntryUrlMapper.details(translation));
+							navigate({
+								href: EntryUrlMapper.details(translation),
+							});
 						},
 						prepend: <EuiIcon type={InfoRegular} />,
 						isSelected: tab === undefined,
@@ -104,12 +122,9 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 				],
 			}}
 		>
-			<Routes>
-				<Route
-					path=""
-					element={<TranslationBasicInfo translation={translation} />}
-				/>
-			</Routes>
+			<TranslationDetailsStoreContext.Provider value={store}>
+				<Outlet />
+			</TranslationDetailsStoreContext.Provider>
 		</TranslationPage>
 	);
 });

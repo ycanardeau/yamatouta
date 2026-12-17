@@ -30,11 +30,11 @@ import {
 	InfoRegular,
 	MoreHorizontalRegular,
 } from '@fluentui/react-icons';
+import { useNavigate } from '@tanstack/react-router';
 import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 const ArtistSearchTableHeader = React.memo((): React.ReactElement => {
 	const { t } = useTranslation();
@@ -92,7 +92,7 @@ const ArtistPopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.details(artist));
+							navigate({ href: EntryUrlMapper.details(artist) });
 						}}
 					>
 						{t('shared.viewBasicInfo')}
@@ -103,7 +103,7 @@ const ArtistPopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.edit(artist));
+							navigate({ href: EntryUrlMapper.edit(artist) });
 						}}
 						disabled={
 							!auth.permissionContext.hasPermission(
@@ -119,7 +119,9 @@ const ArtistPopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.revisions(artist));
+							navigate({
+								href: EntryUrlMapper.revisions(artist),
+							});
 						}}
 						disabled={
 							!auth.permissionContext.hasPermission(

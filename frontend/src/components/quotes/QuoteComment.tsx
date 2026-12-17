@@ -25,9 +25,9 @@ import {
 	InfoRegular,
 	MoreHorizontalRegular,
 } from '@fluentui/react-icons';
+import { useNavigate } from '@tanstack/react-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface QuotePopoverProps {
 	store?: QuoteSearchStore;
@@ -74,7 +74,7 @@ const QuotePopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.details(quote));
+							navigate({ href: EntryUrlMapper.details(quote) });
 						}}
 					>
 						{t('shared.viewBasicInfo')}
@@ -85,7 +85,7 @@ const QuotePopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.edit(quote));
+							navigate({ href: EntryUrlMapper.edit(quote) });
 						}}
 						disabled={
 							!auth.permissionContext.hasPermission(
@@ -101,7 +101,7 @@ const QuotePopover = ({
 						onClick={(e): void => {
 							e.preventDefault();
 							closePopover();
-							navigate(EntryUrlMapper.revisions(quote));
+							navigate({ href: EntryUrlMapper.revisions(quote) });
 						}}
 						disabled={
 							!auth.permissionContext.hasPermission(

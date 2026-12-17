@@ -66,10 +66,10 @@ const toDto = (row: Row, fields?: WorkOptionalField[]): IWorkDto => ({
 	name: row.name,
 	workType: row.workType,
 	webLinks: fields?.includes(WorkOptionalField.WebLinks)
-		? row.webLinks ?? []
+		? (row.webLinks ?? [])
 		: undefined,
 	artistLinks: fields?.includes(WorkOptionalField.ArtistLinks)
-		? row.artistLinks ?? []
+		? (row.artistLinks ?? [])
 		: undefined,
 });
 

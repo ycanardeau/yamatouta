@@ -60,13 +60,13 @@ const toDto = (row: Row, fields?: QuoteOptionalField[]): IQuoteDto => ({
 	artist: row.artist,
 	sourceUrl: row.sourceUrl,
 	hashtagLinks: fields?.includes(QuoteOptionalField.HashtagLinks)
-		? row.hashtagLinks ?? []
+		? (row.hashtagLinks ?? [])
 		: undefined,
 	webLinks: fields?.includes(QuoteOptionalField.WebLinks)
-		? row.webLinks ?? []
+		? (row.webLinks ?? [])
 		: undefined,
 	workLinks: fields?.includes(QuoteOptionalField.WorkLinks)
-		? row.workLinks ?? []
+		? (row.workLinks ?? [])
 		: undefined,
 });
 

@@ -5,8 +5,8 @@ import {
 	EuiPageHeaderProps,
 	EuiPageTemplate,
 } from '@elastic/eui';
+import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 interface ArtistPageProps {
 	artist?: IArtistDto;
@@ -34,7 +34,7 @@ export const ArtistPage = ({
 						href: '/artists',
 						onClick: (e): void => {
 							e.preventDefault();
-							navigate('/artists');
+							navigate({ href: '/artists' });
 						},
 					})
 					.concat(
@@ -44,11 +44,13 @@ export const ArtistPage = ({
 									href: EntryUrlMapper.details(artist),
 									onClick: (e): void => {
 										e.preventDefault();
-										navigate(
-											EntryUrlMapper.details(artist),
-										);
+										navigate({
+											href: EntryUrlMapper.details(
+												artist,
+											),
+										});
 									},
-							  }
+								}
 							: [],
 					)}
 			/>

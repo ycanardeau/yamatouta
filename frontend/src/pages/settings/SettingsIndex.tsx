@@ -1,3 +1,4 @@
+import { RedirectToHome } from '@/components/RedirectToHome';
 import { ChangeEmailDialog } from '@/components/settings/ChangeEmailDialog';
 import { ChangePasswordDialog } from '@/components/settings/ChangePasswordDialog';
 import { ChangeUsernameDialog } from '@/components/settings/ChangeUsernameDialog';
@@ -13,7 +14,6 @@ import {
 import { KeyRegular, MailRegular, PersonRegular } from '@fluentui/react-icons';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate } from 'react-router-dom';
 
 const SettingsIndex = (): React.ReactElement => {
 	const { t, ready } = useTranslation();
@@ -72,7 +72,7 @@ const SettingsIndex = (): React.ReactElement => {
 			)}
 		</EuiPageTemplate.Section>
 	) : (
-		<Navigate to="/" replace />
+		<RedirectToHome />
 	);
 };
 
