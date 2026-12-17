@@ -45,8 +45,9 @@ interface ICollections {
 // to stay under the per-file size limit of Cloudflare Pages. Files are
 // emitted as hashed assets and fetched on first use, so they stay out of the
 // JS bundle. A missing file is treated as an empty collection.
-const urls = import.meta.glob('/src/database/*.json', {
-	as: 'url',
+const urls = import.meta.glob<string>('/src/database/*.json', {
+	query: '?url',
+	import: 'default',
 	eager: true,
 });
 

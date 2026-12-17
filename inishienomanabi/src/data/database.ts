@@ -85,8 +85,9 @@ interface Collections {
 
 // Files are emitted as hashed assets and fetched on first use, so they stay
 // out of the JS bundle.
-const urls = import.meta.glob('/src/database/*.json', {
-	as: 'url',
+const urls = import.meta.glob<string>('/src/database/*.json', {
+	query: '?url',
+	import: 'default',
 	eager: true,
 });
 
