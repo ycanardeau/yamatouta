@@ -55,3 +55,4 @@ catalog:
 
 allowBuilds:
   esbuild: true
+  workerd: false
