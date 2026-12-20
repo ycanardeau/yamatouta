@@ -23,7 +23,7 @@ export interface ITranslationRow extends ITranslationDto, IEntryRow {
 
 export interface IArtistRow extends IArtistDto, IEntryRow {}
 
-export interface IUserRow extends IUserDto, IEntryRow {
+export interface IUserRow extends Omit<IUserDto, 'createdAt'>, IEntryRow {
 	userGroup?: UserGroup;
 }
 

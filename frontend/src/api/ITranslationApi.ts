@@ -19,6 +19,7 @@ export interface ITranslationApi {
 		sort?: TranslationSortRule;
 		query?: string;
 		category?: WordCategory;
+		actorId?: number;
 	}): Promise<ISearchResultDto<ITranslationDto>>;
 	listRevisions(request: {
 		id: number;

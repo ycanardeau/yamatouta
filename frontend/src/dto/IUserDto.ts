@@ -5,4 +5,5 @@ export interface IUserDto extends IEntryWithEntryType<EntryType.User> {
 	id: number;
 	name: string;
 	avatarUrl: string;
+	createdAt?: string;
 }

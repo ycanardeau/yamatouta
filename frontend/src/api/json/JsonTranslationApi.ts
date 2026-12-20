@@ -148,11 +148,13 @@ export class JsonTranslationApi implements ITranslationApi {
 		sort,
 		query,
 		category,
+		actorId,
 	}: {
 		pagination: IPaginationParams;
 		sort?: TranslationSortRule;
 		query?: string;
 		category?: WordCategory;
+		actorId?: number;
 	}): Promise<ISearchResultDto<ITranslationDto>> => {
 		const translations = await loadCollection('translations');
 
@@ -162,6 +164,7 @@ export class JsonTranslationApi implements ITranslationApi {
 			.filter(
 				(t) =>
 					(!category || t.category === category) &&
+					(!actorId || t.actorId === actorId) &&
 					matchesQuery(
 						[t.headword, t.reading, t.yamatokotoba],
 						trimmedQuery,

@@ -53,6 +53,9 @@ export class TranslationListQueryHandler
 		if (params.category)
 			knex.andWhere('translations.category', params.category);
 
+		if (params.actorId)
+			knex.andWhere('translations.actor_id', params.actorId);
+
 		return knex;
 	}
 

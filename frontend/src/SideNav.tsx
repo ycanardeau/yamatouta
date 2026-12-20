@@ -4,6 +4,7 @@ import { RegisterDialog } from '@/components/auth/RegisterDialog';
 import { useAuth } from '@/components/useAuth';
 import { useDialog } from '@/components/useDialog';
 import config, { isReadOnly } from '@/config';
+import { EntryUrlMapper } from '@/models/EntryUrlMapper';
 import { UserGroup } from '@/models/users/UserGroup';
 import {
 	EuiIcon,
@@ -159,6 +160,34 @@ const SideNav = (): React.ReactElement => {
 								? [
 										{
 											icon: (
+												<EuiIcon type={PersonRegular} />
+											),
+											name: t('users.myProfile'),
+											id: htmlIdGenerator()(),
+											href: auth.user
+												? EntryUrlMapper.details(
+														auth.user,
+													)
+												: undefined,
+											onClick: (e): void => {
+												e.preventDefault();
+												if (auth.user)
+													navigate({
+														href: EntryUrlMapper.details(
+															auth.user,
+														),
+													});
+											},
+											isSelected:
+												auth.user !== undefined &&
+												pathname.startsWith(
+													EntryUrlMapper.details(
+														auth.user,
+													),
+												),
+										},
+										{
+											icon: (
 												<EuiIcon
 													type={SettingsRegular}
 												/>
@@ -223,7 +252,7 @@ const SideNav = (): React.ReactElement => {
 						},
 					] as EuiSideNavItemType<any>[])),
 		],
-		[t, navigate, tab, auth, loginDialog, registerDialog],
+		[t, navigate, tab, pathname, auth, loginDialog, registerDialog],
 	);
 
 	return (

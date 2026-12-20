@@ -115,7 +115,13 @@
 		"settings": "Settings",
 		"photo": "Photo",
 		"search": "Search",
-		"userGroup": "Group"
+		"userGroup": "Group",
+		"joinedAt": "Joined",
+		"wordCount": "Words added",
+		"byCategory": "By category",
+		"recentWords": "Recently added words",
+		"noWords": "No words added yet",
+		"myProfile": "My profile"
 	},
 	"translationSortRuleNames": {
 		"HeadwordAsc": "Headword (ascending)",

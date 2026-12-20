@@ -112,7 +112,13 @@
 		"settings": "あつらえ",
 		"photo": "おもかげ",
 		"search": "つかいてをさがす",
-		"userGroup": "くさわい"
+		"userGroup": "くさわい",
+		"joinedAt": "くわわったひ",
+		"wordCount": "かきたしたやまとことば",
+		"byCategory": "くさわいごとのかず",
+		"recentWords": "ちかごろかきたしたやまとことば",
+		"noWords": "まだやまとことばをかきたしていません",
+		"myProfile": "じぶんのひととなり"
 	},
 	"translationSortRuleNames": {
 		"HeadwordAsc": "みだしことば (のぼり)",

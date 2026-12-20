@@ -6,6 +6,6 @@ const RouteComponent = (): React.ReactElement => {
 	return <UserDetails />;
 };
 
-export const Route = createFileRoute('/users/$id/')({
+export const Route = createFileRoute('/users/$id/_details')({
 	component: RouteComponent,
 });

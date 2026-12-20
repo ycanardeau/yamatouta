@@ -10,6 +10,7 @@ export class TranslationListParams {
 		readonly getTotalCount?: boolean,
 		readonly query?: string,
 		readonly category?: WordCategory,
+		readonly actorId?: number,
 	) {}
 
 	static readonly schema = Joi.object<TranslationListParams>({
@@ -23,5 +24,6 @@ export class TranslationListParams {
 		category: Joi.string()
 			.optional()
 			.valid(...Object.values(WordCategory)),
+		actorId: Joi.number().optional(),
 	});
 }
