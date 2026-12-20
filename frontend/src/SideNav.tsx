@@ -4,8 +4,6 @@ import { RegisterDialog } from '@/components/auth/RegisterDialog';
 import { useAuth } from '@/components/useAuth';
 import { useDialog } from '@/components/useDialog';
 import config, { isReadOnly } from '@/config';
-import logoDiscord from '@/images/Discord-Logo-White.svg';
-import logoTwitter from '@/images/Twitter-Logo-White.svg';
 import { UserGroup } from '@/models/users/UserGroup';
 import {
 	EuiIcon,
@@ -17,6 +15,7 @@ import {
 	BookRegular,
 	CalligraphyPenRegular,
 	ContentSettingsRegular,
+	HomeRegular,
 	MusicNote2Regular,
 	NumberSymbolRegular,
 	PersonAddRegular,
@@ -56,6 +55,17 @@ const SideNav = (): React.ReactElement => {
 				id: htmlIdGenerator()(),
 				items: (
 					[
+						{
+							icon: <EuiIcon type={HomeRegular} />,
+							name: t('shared.home'),
+							id: htmlIdGenerator()(),
+							href: '/',
+							onClick: (e): void => {
+								e.preventDefault();
+								navigate({ href: '/' });
+							},
+							isSelected: tab === '',
+						},
 						{
 							icon: <EuiIcon type={TranslateRegular} />,
 							name: t('shared.words'),
@@ -212,36 +222,6 @@ const SideNav = (): React.ReactElement => {
 									],
 						},
 					] as EuiSideNavItemType<any>[])),
-			{
-				name: t('shared.community'),
-				id: htmlIdGenerator()(),
-				items: [
-					{
-						icon: <EuiIcon type="logoGithub" />,
-						name: 'GitHub',
-						id: htmlIdGenerator()(),
-						href: 'https://github.com/ycanardeau/yamatouta',
-						target: '_blank',
-					},
-					{
-						icon: <EuiIcon type={logoTwitter} />,
-						name: 'Twitter',
-						id: htmlIdGenerator()(),
-						href: 'https://twitter.com/inishienomanabi',
-						target: '_blank',
-					},
-				].concat(
-					config.discordInvitationLink
-						? {
-								icon: <EuiIcon type={logoDiscord} />,
-								name: 'Discord',
-								id: htmlIdGenerator()(),
-								href: config.discordInvitationLink,
-								target: '_blank',
-							}
-						: [],
-				),
-			},
 		],
 		[t, navigate, tab, auth, loginDialog, registerDialog],
 	);

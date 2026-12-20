@@ -262,5 +262,14 @@
 	"hashtags": {
 		"name": "Name",
 		"referenceCount": "Count"
+	},
+	"home": {
+		"eyebrow": "A storehouse of native Japanese words and poems",
+		"lead": "Look up yamatokotoba and Japanese poems from modern words.",
+		"todaysWord": "Today's word",
+		"anotherWord": "Another word",
+		"newestWords": "Newest words",
+		"seeMore": "See more",
+		"search": "Search"
 	}
 }

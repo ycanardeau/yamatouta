@@ -3,6 +3,7 @@ import { axiosRetry } from '@/axiosRetry';
 import config from '@/config';
 import '@/i18n';
 import { routeTree } from '@/routeTree.gen';
+import { themeModifications } from '@/theme';
 import { EuiProvider } from '@elastic/eui';
 import createCache from '@emotion/cache';
 import { RouterProvider, createRouter } from '@tanstack/react-router';
@@ -36,7 +37,11 @@ declare module '@tanstack/react-router' {
 const App = (): React.ReactElement => {
 	return (
 		<AuthProvider>
-			<EuiProvider colorMode="dark" cache={euiCache}>
+			<EuiProvider
+				colorMode="dark"
+				modify={themeModifications}
+				cache={euiCache}
+			>
 				<RouterProvider router={router} />
 			</EuiProvider>
 		</AuthProvider>

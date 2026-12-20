@@ -1,8 +1,11 @@
-import { createFileRoute, redirect } from '@tanstack/react-router';
+import HomeIndex from '@/pages/home/HomeIndex';
+import { createFileRoute } from '@tanstack/react-router';
+import React from 'react';
+
+const RouteComponent = (): React.ReactElement => {
+	return <HomeIndex />;
+};
 
 export const Route = createFileRoute('/')({
-	// TODO: Create a home page.
-	beforeLoad: () => {
-		throw redirect({ to: '/translations', replace: true });
-	},
+	component: RouteComponent,
 });

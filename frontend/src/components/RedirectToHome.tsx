@@ -7,7 +7,7 @@ export const RedirectToHome = (): null => {
 	const navigate = useNavigate();
 
 	React.useEffect(() => {
-		void navigate({ to: '/translations', replace: true });
+		void navigate({ to: '/', replace: true });
 	}, [navigate]);
 
 	return null;

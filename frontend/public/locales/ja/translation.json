@@ -241,5 +241,14 @@
 	"hashtags": {
 		"name": "なまえ",
 		"referenceCount": "かず"
+	},
+	"home": {
+		"eyebrow": "やまとことばとうたのくら",
+		"lead": "いまのことばから、やまとことばとやまとうたをひくことができます。",
+		"todaysWord": "きょうのことば",
+		"anotherWord": "ほかのことば",
+		"newestWords": "あたらしいやまとことば",
+		"seeMore": "もっとみる",
+		"search": "さがす"
 	}
 }
