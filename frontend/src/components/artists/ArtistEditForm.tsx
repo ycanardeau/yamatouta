@@ -47,7 +47,6 @@ export const ArtistEditForm = observer(
 				>
 					<EuiFormRow label={t('artists.name')}>
 						<EuiFieldText
-							compressed
 							name="name"
 							value={store.name}
 							onChange={(e): void =>
@@ -58,7 +57,6 @@ export const ArtistEditForm = observer(
 
 					<EuiFormRow label={t('artists.artistType')}>
 						<EuiSelect
-							compressed
 							name="artistType"
 							options={Object.values(ArtistType).map((value) => ({
 								value: value,
@@ -82,7 +80,6 @@ export const ArtistEditForm = observer(
 
 				<div>
 					<EuiButton
-						size="s"
 						type="submit"
 						form={modalFormId}
 						disabled={!store.isValid || store.submitting}
@@ -93,7 +90,6 @@ export const ArtistEditForm = observer(
 					</EuiButton>
 					&emsp;
 					<EuiButtonEmpty
-						size="s"
 						href={
 							artist ? EntryUrlMapper.details(artist) : '/artists'
 						}

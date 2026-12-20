@@ -65,7 +65,6 @@ export const ChangeUsernameDialog = observer(
 					>
 						<EuiFormRow label={t('auth.username')}>
 							<EuiFieldText
-								compressed
 								name="username"
 								icon="user"
 								value={store.username}
@@ -77,7 +76,6 @@ export const ChangeUsernameDialog = observer(
 
 						<EuiFormRow label={t('settings.currentPassword')}>
 							<EuiFieldPassword
-								compressed
 								name="password"
 								type="dual"
 								value={store.currentPassword}
@@ -90,12 +88,11 @@ export const ChangeUsernameDialog = observer(
 				</EuiModalBody>
 
 				<EuiModalFooter>
-					<EuiButtonEmpty size="s" onClick={onClose}>
+					<EuiButtonEmpty onClick={onClose}>
 						{t('shared.cancel')}
 					</EuiButtonEmpty>
 
 					<EuiButton
-						size="s"
 						type="submit"
 						form={modalFormId}
 						disabled={!store.isValid || store.submitting}

@@ -25,7 +25,6 @@ export const TranslationSearchOptions = observer(
 			<EuiFlexGroup gutterSize="m">
 				<EuiFlexItem>
 					<EuiFieldSearch
-						compressed
 						fullWidth
 						placeholder={t('translations.search')}
 						value={store.query}
@@ -36,7 +35,6 @@ export const TranslationSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="category">
@@ -45,7 +43,6 @@ export const TranslationSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="category"
 							options={[
 								{
@@ -69,7 +66,6 @@ export const TranslationSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="sort">
@@ -78,7 +74,6 @@ export const TranslationSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="sort"
 							options={Object.values(TranslationSortRule).map(
 								(value) => ({

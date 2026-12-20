@@ -21,7 +21,7 @@ const ArtistBasicInfo = ({
 
 	return (
 		<div style={{ maxWidth: '400px' }}>
-			<EuiDescriptionList type="column" compressed>
+			<EuiDescriptionList type="column">
 				<EuiDescriptionListTitle>
 					{t('artists.name')}
 				</EuiDescriptionListTitle>

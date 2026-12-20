@@ -25,7 +25,6 @@ export const WorkSearchOptions = observer(
 			<EuiFlexGroup gutterSize="m">
 				<EuiFlexItem>
 					<EuiFieldSearch
-						compressed
 						fullWidth
 						placeholder={t('works.search')}
 						value={store.query}
@@ -36,7 +35,6 @@ export const WorkSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="workType">
@@ -45,7 +43,6 @@ export const WorkSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="workType"
 							options={[
 								{
@@ -67,7 +64,6 @@ export const WorkSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="sort">
@@ -76,7 +72,6 @@ export const WorkSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="sort"
 							options={Object.values(WorkSortRule).map(
 								(value) => ({

@@ -54,7 +54,6 @@ const WorkLinkEdit = observer(
 					}}
 				>
 					<EuiSelect
-						compressed
 						options={allowedLinkTypes.map((linkType) => ({
 							value: linkType,
 							text: t(`linkPhrases.${linkType}`),
@@ -73,7 +72,6 @@ const WorkLinkEdit = observer(
 				>
 					<EuiButtonIcon
 						iconType={DeleteRegular}
-						size="xs"
 						color="danger"
 						onClick={(): void =>
 							workLinkListEditStore.remove(store)
@@ -133,7 +131,6 @@ export const WorkLinkListEdit = observer(
 							workLink.setLinkType(allowedLinkTypes[0]);
 						});
 					}}
-					size="s"
 					iconType={AddRegular}
 					disabled={false}
 				>

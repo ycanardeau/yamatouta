@@ -61,11 +61,13 @@ export class HttpTranslationApi implements ITranslationApi {
 		sort,
 		query,
 		category,
+		actorId,
 	}: {
 		pagination: IPaginationParams;
 		sort?: TranslationSortRule;
 		query?: string;
 		category?: WordCategory;
+		actorId?: number;
 	}): Promise<ISearchResultDto<ITranslationDto>> => {
 		const response = await axios.get<ISearchResultDto<ITranslationDto>>(
 			'/translations/list',
@@ -75,6 +77,7 @@ export class HttpTranslationApi implements ITranslationApi {
 					sort: sort,
 					query: query,
 					category: category,
+					actorId: actorId,
 				},
 			},
 		);

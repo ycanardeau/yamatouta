@@ -12,6 +12,7 @@ export class UserDto {
 		readonly hidden: boolean,
 		readonly name: string,
 		readonly avatarUrl: string,
+		readonly createdAt: Date,
 	) {}
 
 	static create(permissionContext: PermissionContext, user: User): UserDto {
@@ -24,6 +25,7 @@ export class UserDto {
 			user.hidden,
 			user.name,
 			'' /* TODO */,
+			user.createdAt,
 		);
 	}
 }

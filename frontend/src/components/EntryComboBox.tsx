@@ -41,7 +41,6 @@ export const EntryComboBox = observer(
 
 		return (
 			<EuiComboBox
-				compressed
 				placeholder={placeholder}
 				singleSelection={{ asPlainText: true }}
 				options={options}

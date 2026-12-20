@@ -57,7 +57,6 @@ export const ChangePasswordDialog = observer(
 					>
 						<EuiFormRow label={t('settings.currentPassword')}>
 							<EuiFieldPassword
-								compressed
 								name="password"
 								type="dual"
 								value={store.currentPassword}
@@ -69,7 +68,6 @@ export const ChangePasswordDialog = observer(
 
 						<EuiFormRow label={t('settings.newPassword')}>
 							<EuiFieldPassword
-								compressed
 								name="newPassword"
 								type="dual"
 								value={store.newPassword}
@@ -81,7 +79,6 @@ export const ChangePasswordDialog = observer(
 
 						<EuiFormRow label={t('settings.confirmNewPassword')}>
 							<EuiFieldPassword
-								compressed
 								name="confirmNewPassword"
 								type="dual"
 								value={store.confirmNewPassword}
@@ -94,12 +91,11 @@ export const ChangePasswordDialog = observer(
 				</EuiModalBody>
 
 				<EuiModalFooter>
-					<EuiButtonEmpty size="s" onClick={onClose}>
+					<EuiButtonEmpty onClick={onClose}>
 						{t('shared.cancel')}
 					</EuiButtonEmpty>
 
 					<EuiButton
-						size="s"
 						type="submit"
 						form={modalFormId}
 						disabled={!store.isValid || store.submitting}

@@ -32,7 +32,6 @@ const QuoteIndex = observer((): React.ReactElement => {
 				pageTitle: t('shared.quotes'),
 				rightSideItems: [
 					<EuiButton
-						size="s"
 						href="/quotes/create"
 						onClick={(e: any): void => {
 							e.preventDefault();

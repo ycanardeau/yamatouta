@@ -37,7 +37,6 @@ const HashtagEdit = observer(
 						}}
 					>
 						<EuiFieldText
-							compressed
 							value={store.name}
 							onChange={(e): void =>
 								store.setName(e.target.value)
@@ -53,7 +52,6 @@ const HashtagEdit = observer(
 					>
 						<EuiButtonIcon
 							iconType={DeleteRegular}
-							size="xs"
 							color="danger"
 							onClick={(): void =>
 								hashtagListEditStore.remove(store)
@@ -99,7 +97,6 @@ export const HashtagListEdit = observer(
 
 				<EuiButton
 					onClick={store.add}
-					size="s"
 					iconType={AddRegular}
 					disabled={false}
 				>

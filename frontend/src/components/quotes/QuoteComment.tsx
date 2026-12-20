@@ -56,7 +56,6 @@ const QuotePopover = ({
 				button={
 					<EuiButtonIcon
 						iconType={MoreHorizontalRegular}
-						size="xs"
 						color="text"
 						onClick={togglePopover}
 						aria-label={t(`shared.actions`)}
@@ -177,10 +176,14 @@ export const QuoteComment = ({
 		>
 			<EuiFlexGroup>
 				<EuiFlexItem>
-					<Markdown textSize="s">{quote.text}</Markdown>
+					<Markdown textSize="s" className="yt-poem">
+						{quote.text}
+					</Markdown>
 				</EuiFlexItem>
 				<EuiFlexItem>
-					<Markdown textSize="s">{quote.transcription}</Markdown>
+					<Markdown textSize="s" className="yt-poem">
+						{quote.transcription}
+					</Markdown>
 				</EuiFlexItem>
 			</EuiFlexGroup>
 		</EuiComment>

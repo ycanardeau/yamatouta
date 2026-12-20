@@ -58,7 +58,6 @@ export const ChangeEmailDialog = observer(
 					>
 						<EuiFormRow label={t('auth.email')}>
 							<EuiFieldText
-								compressed
 								name="email"
 								icon="mail"
 								value={store.email}
@@ -70,7 +69,6 @@ export const ChangeEmailDialog = observer(
 
 						<EuiFormRow label={t('settings.currentPassword')}>
 							<EuiFieldPassword
-								compressed
 								name="password"
 								type="dual"
 								value={store.currentPassword}
@@ -83,12 +81,11 @@ export const ChangeEmailDialog = observer(
 				</EuiModalBody>
 
 				<EuiModalFooter>
-					<EuiButtonEmpty size="s" onClick={onClose}>
+					<EuiButtonEmpty onClick={onClose}>
 						{t('shared.cancel')}
 					</EuiButtonEmpty>
 
 					<EuiButton
-						size="s"
 						type="submit"
 						form={modalFormId}
 						disabled={!store.isValid || store.submitting}

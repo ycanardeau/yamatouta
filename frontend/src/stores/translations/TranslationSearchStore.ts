@@ -41,6 +41,8 @@ export class TranslationSearchStore implements IStateStore<TranslationSearchRout
 	@observable query = '';
 	@observable submittedQuery = '';
 	@observable category: WordCategory | '' = '';
+	// Lists only the words added by this user.
+	actorId?: number;
 
 	constructor() {
 		makeObservable(this);
@@ -107,6 +109,7 @@ export class TranslationSearchStore implements IStateStore<TranslationSearchRout
 				sort: this.sort,
 				query: this.submittedQuery,
 				category: this.category ? this.category : undefined,
+				actorId: this.actorId,
 			});
 
 			runInAction(() => {

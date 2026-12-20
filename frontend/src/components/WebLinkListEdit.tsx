@@ -47,7 +47,6 @@ const WebLinkEdit = observer(
 					mobileOptions={{ header: t('webLinks.url'), width: '100%' }}
 				>
 					<EuiFieldText
-						compressed
 						value={store.url}
 						onChange={(e): void => store.setUrl(e.target.value)}
 						fullWidth
@@ -80,7 +79,6 @@ const WebLinkEdit = observer(
 						Permission.UpdateWebLinks,
 					) ? (
 						<EuiSelect
-							compressed
 							name="category"
 							options={Object.values(WebLinkCategory).map(
 								(value) => ({
@@ -98,7 +96,6 @@ const WebLinkEdit = observer(
 						/>
 					) : (
 						<EuiFieldText
-							compressed
 							value={`${t(
 								`webLinkCategoryNames.${store.category}`,
 							)}`}
@@ -118,7 +115,6 @@ const WebLinkEdit = observer(
 				>
 					<EuiButtonIcon
 						iconType={DeleteRegular}
-						size="xs"
 						color="danger"
 						onClick={(): void => webLinkListEditStore.remove(store)}
 						aria-label={t(`shared.remove`)}
@@ -173,7 +169,6 @@ export const WebLinkListEdit = observer(
 
 				<EuiButton
 					onClick={store.add}
-					size="s"
 					iconType={AddRegular}
 					disabled={
 						!auth.permissionContext.hasPermission(

@@ -7,14 +7,16 @@ export class UserDetailsDto {
 		readonly entryType: EntryType.User,
 		readonly name: string,
 		readonly avatarUrl: string,
+		readonly createdAt: string | undefined,
 	) {}
 
-	static create(user: Required<IUserDto>): UserDetailsDto {
+	static create(user: IUserDto): UserDetailsDto {
 		return new UserDetailsDto(
 			user.id,
 			user.entryType,
 			user.name,
 			user.avatarUrl,
+			user.createdAt,
 		);
 	}
 }

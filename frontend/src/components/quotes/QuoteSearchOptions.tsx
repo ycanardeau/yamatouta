@@ -24,7 +24,6 @@ export const QuoteSearchOptions = observer(
 			<EuiFlexGroup gutterSize="m">
 				<EuiFlexItem>
 					<EuiFieldSearch
-						compressed
 						fullWidth
 						placeholder={t('quotes.search')}
 						value={store.query}
@@ -35,7 +34,6 @@ export const QuoteSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="quoteType">
@@ -44,7 +42,6 @@ export const QuoteSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="quoteType"
 							options={[
 								{
@@ -66,7 +63,6 @@ export const QuoteSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="sort">
@@ -75,7 +71,6 @@ export const QuoteSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="sort"
 							options={Object.values(QuoteSortRule).map(
 								(value) => ({

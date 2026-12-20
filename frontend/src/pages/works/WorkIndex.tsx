@@ -31,7 +31,6 @@ const WorkIndex = (): React.ReactElement => {
 				pageTitle: t('shared.works'),
 				rightSideItems: [
 					<EuiButton
-						size="s"
 						href="/works/create"
 						onClick={(e): void => {
 							e.preventDefault();

@@ -50,6 +50,7 @@ const toDto = (row: Row): IUserDto => ({
 	entryType: row.entryType,
 	name: row.name,
 	avatarUrl: row.avatarUrl,
+	createdAt: row.createdAt,
 });
 
 export class JsonUserApi implements IUserApi {

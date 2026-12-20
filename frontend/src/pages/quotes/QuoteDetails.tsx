@@ -61,7 +61,6 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 				pageTitle: quotePlainText,
 				rightSideItems: [
 					<EuiButton
-						size="s"
 						href={EntryUrlMapper.edit(quote)}
 						onClick={(
 							e: React.MouseEvent<HTMLAnchorElement>,
@@ -79,7 +78,6 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 						{t('shared.doEdit')}
 					</EuiButton>,
 					<EuiButton
-						size="s"
 						href={EntryUrlMapper.revisions(quote)}
 						onClick={(
 							e: React.MouseEvent<HTMLAnchorElement>,

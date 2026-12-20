@@ -52,7 +52,6 @@ export const TranslationEditForm = observer(
 				>
 					<EuiFormRow label={t('translations.headword')}>
 						<EuiFieldText
-							compressed
 							name="headword"
 							value={store.headword}
 							onChange={(e): void =>
@@ -63,7 +62,6 @@ export const TranslationEditForm = observer(
 
 					<EuiFormRow label={t('translations.reading')}>
 						<EuiFieldText
-							compressed
 							name="reading"
 							value={store.reading}
 							onChange={(e): void =>
@@ -74,7 +72,6 @@ export const TranslationEditForm = observer(
 
 					<EuiFormRow label={t('translations.yamatokotoba')}>
 						<EuiFieldText
-							compressed
 							name="yamatokotoba"
 							value={store.yamatokotoba}
 							onChange={(e): void =>
@@ -85,7 +82,6 @@ export const TranslationEditForm = observer(
 
 					<EuiFormRow label={t('translations.category')}>
 						<EuiSelect
-							compressed
 							name="category"
 							options={Object.values(WordCategory).map(
 								(value) => ({
@@ -120,7 +116,6 @@ export const TranslationEditForm = observer(
 
 				<div>
 					<EuiButton
-						size="s"
 						type="submit"
 						form={modalFormId}
 						disabled={!store.isValid || store.submitting}
@@ -131,7 +126,6 @@ export const TranslationEditForm = observer(
 					</EuiButton>
 					&emsp;
 					<EuiButtonEmpty
-						size="s"
 						href={
 							translation
 								? EntryUrlMapper.details(translation)

@@ -62,7 +62,6 @@ export const QuoteEditForm = observer(
 
 					<EuiFormRow label={t('quotes.quoteType')}>
 						<EuiSelect
-							compressed
 							name="quoteType"
 							options={[{ value: '', text: '' }].concat(
 								Object.values(QuoteType).map((value) => ({
@@ -97,7 +96,6 @@ export const QuoteEditForm = observer(
 
 				<div>
 					<EuiButton
-						size="s"
 						type="submit"
 						form={modalFormId}
 						disabled={!store.isValid || store.submitting}
@@ -106,7 +104,6 @@ export const QuoteEditForm = observer(
 					</EuiButton>
 					&emsp;
 					<EuiButtonEmpty
-						size="s"
 						href={quote ? EntryUrlMapper.details(quote) : '/quotes'}
 						onClick={(
 							e: React.MouseEvent<HTMLAnchorElement>,

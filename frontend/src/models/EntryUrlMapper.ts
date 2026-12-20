@@ -28,6 +28,11 @@ export class EntryUrlMapper {
 		return `${EntryUrlMapper.details(entry)}/quotes`;
 	}
 
+	// The words added by a user.
+	static translations(entry: IEntryWithEntryType<EntryType.User>): string {
+		return `${EntryUrlMapper.details(entry)}/translations`;
+	}
+
 	static edit(entry: IEntryWithEntryType<EntryType>): string {
 		return `${EntryUrlMapper.details(entry)}/edit`;
 	}

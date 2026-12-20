@@ -25,7 +25,6 @@ export const ArtistSearchOptions = observer(
 			<EuiFlexGroup gutterSize="m">
 				<EuiFlexItem>
 					<EuiFieldSearch
-						compressed
 						fullWidth
 						placeholder={t('artists.search')}
 						value={store.query}
@@ -36,7 +35,6 @@ export const ArtistSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="artistType">
@@ -45,7 +43,6 @@ export const ArtistSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="artistType"
 							options={[
 								{
@@ -69,7 +66,6 @@ export const ArtistSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="sort">
@@ -78,7 +74,6 @@ export const ArtistSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="sort"
 							options={Object.values(ArtistSortRule).map(
 								(value) => ({

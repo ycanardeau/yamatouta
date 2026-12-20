@@ -32,7 +32,7 @@ import { Route as QuotesIdRevisionsRouteImport } from './routes/quotes/$id/revis
 import { Route as TranslationsIdDetailsRouteImport } from './routes/translations/$id/_details'
 import { Route as TranslationsIdEditRouteImport } from './routes/translations/$id/edit'
 import { Route as TranslationsIdRevisionsRouteImport } from './routes/translations/$id/revisions'
-import { Route as UsersIdIndexRouteImport } from './routes/users/$id/index'
+import { Route as UsersIdDetailsRouteImport } from './routes/users/$id/_details'
 import { Route as WorksIdDetailsRouteImport } from './routes/works/$id/_details'
 import { Route as WorksIdEditRouteImport } from './routes/works/$id/edit'
 import { Route as WorksIdRevisionsRouteImport } from './routes/works/$id/revisions'
@@ -42,6 +42,8 @@ import { Route as HashtagsNameDetailsIndexRouteImport } from './routes/hashtags/
 import { Route as HashtagsNameDetailsQuotesRouteImport } from './routes/hashtags/$name/_details/quotes'
 import { Route as QuotesIdDetailsIndexRouteImport } from './routes/quotes/$id/_details/index'
 import { Route as TranslationsIdDetailsIndexRouteImport } from './routes/translations/$id/_details/index'
+import { Route as UsersIdDetailsIndexRouteImport } from './routes/users/$id/_details/index'
+import { Route as UsersIdDetailsTranslationsRouteImport } from './routes/users/$id/_details/translations'
 import { Route as WorksIdDetailsIndexRouteImport } from './routes/works/$id/_details/index'
 import { Route as WorksIdDetailsQuotesRouteImport } from './routes/works/$id/_details/quotes'
 
@@ -160,9 +162,9 @@ const TranslationsIdRevisionsRoute = TranslationsIdRevisionsRouteImport.update({
   path: '/translations/$id/revisions',
   getParentRoute: () => rootRouteImport,
 } as any)
-const UsersIdIndexRoute = UsersIdIndexRouteImport.update({
-  id: '/users/$id/',
-  path: '/users/$id/',
+const UsersIdDetailsRoute = UsersIdDetailsRouteImport.update({
+  id: '/users/$id/_details',
+  path: '/users/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorksIdDetailsRoute = WorksIdDetailsRouteImport.update({
@@ -213,6 +215,17 @@ const TranslationsIdDetailsIndexRoute =
     path: '/',
     getParentRoute: () => TranslationsIdDetailsRoute,
   } as any)
+const UsersIdDetailsIndexRoute = UsersIdDetailsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => UsersIdDetailsRoute,
+} as any)
+const UsersIdDetailsTranslationsRoute =
+  UsersIdDetailsTranslationsRouteImport.update({
+    id: '/translations',
+    path: '/translations',
+    getParentRoute: () => UsersIdDetailsRoute,
+  } as any)
 const WorksIdDetailsIndexRoute = WorksIdDetailsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -248,17 +261,19 @@ export interface FileRoutesByFullPath {
   '/translations/$id': typeof TranslationsIdDetailsRouteWithChildren
   '/translations/$id/edit': typeof TranslationsIdEditRoute
   '/translations/$id/revisions': typeof TranslationsIdRevisionsRoute
+  '/users/$id': typeof UsersIdDetailsRouteWithChildren
   '/works/$id': typeof WorksIdDetailsRouteWithChildren
   '/works/$id/edit': typeof WorksIdEditRoute
   '/works/$id/revisions': typeof WorksIdRevisionsRoute
-  '/users/$id/': typeof UsersIdIndexRoute
   '/artists/$id/quotes': typeof ArtistsIdDetailsQuotesRoute
   '/hashtags/$name/quotes': typeof HashtagsNameDetailsQuotesRoute
+  '/users/$id/translations': typeof UsersIdDetailsTranslationsRoute
   '/works/$id/quotes': typeof WorksIdDetailsQuotesRoute
   '/artists/$id/': typeof ArtistsIdDetailsIndexRoute
   '/hashtags/$name/': typeof HashtagsNameDetailsIndexRoute
   '/quotes/$id/': typeof QuotesIdDetailsIndexRoute
   '/translations/$id/': typeof TranslationsIdDetailsIndexRoute
+  '/users/$id/': typeof UsersIdDetailsIndexRoute
   '/works/$id/': typeof WorksIdDetailsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -283,14 +298,15 @@ export interface FileRoutesByTo {
   '/translations/$id/revisions': typeof TranslationsIdRevisionsRoute
   '/works/$id/edit': typeof WorksIdEditRoute
   '/works/$id/revisions': typeof WorksIdRevisionsRoute
-  '/users/$id': typeof UsersIdIndexRoute
   '/artists/$id/quotes': typeof ArtistsIdDetailsQuotesRoute
   '/hashtags/$name/quotes': typeof HashtagsNameDetailsQuotesRoute
+  '/users/$id/translations': typeof UsersIdDetailsTranslationsRoute
   '/works/$id/quotes': typeof WorksIdDetailsQuotesRoute
   '/artists/$id': typeof ArtistsIdDetailsIndexRoute
   '/hashtags/$name': typeof HashtagsNameDetailsIndexRoute
   '/quotes/$id': typeof QuotesIdDetailsIndexRoute
   '/translations/$id': typeof TranslationsIdDetailsIndexRoute
+  '/users/$id': typeof UsersIdDetailsIndexRoute
   '/works/$id': typeof WorksIdDetailsIndexRoute
 }
 export interface FileRoutesById {
@@ -318,17 +334,19 @@ export interface FileRoutesById {
   '/translations/$id/_details': typeof TranslationsIdDetailsRouteWithChildren
   '/translations/$id/edit': typeof TranslationsIdEditRoute
   '/translations/$id/revisions': typeof TranslationsIdRevisionsRoute
+  '/users/$id/_details': typeof UsersIdDetailsRouteWithChildren
   '/works/$id/_details': typeof WorksIdDetailsRouteWithChildren
   '/works/$id/edit': typeof WorksIdEditRoute
   '/works/$id/revisions': typeof WorksIdRevisionsRoute
-  '/users/$id/': typeof UsersIdIndexRoute
   '/artists/$id/_details/quotes': typeof ArtistsIdDetailsQuotesRoute
   '/hashtags/$name/_details/quotes': typeof HashtagsNameDetailsQuotesRoute
+  '/users/$id/_details/translations': typeof UsersIdDetailsTranslationsRoute
   '/works/$id/_details/quotes': typeof WorksIdDetailsQuotesRoute
   '/artists/$id/_details/': typeof ArtistsIdDetailsIndexRoute
   '/hashtags/$name/_details/': typeof HashtagsNameDetailsIndexRoute
   '/quotes/$id/_details/': typeof QuotesIdDetailsIndexRoute
   '/translations/$id/_details/': typeof TranslationsIdDetailsIndexRoute
+  '/users/$id/_details/': typeof UsersIdDetailsIndexRoute
   '/works/$id/_details/': typeof WorksIdDetailsIndexRoute
 }
 export interface FileRouteTypes {
@@ -357,17 +375,19 @@ export interface FileRouteTypes {
     | '/translations/$id'
     | '/translations/$id/edit'
     | '/translations/$id/revisions'
+    | '/users/$id'
     | '/works/$id'
     | '/works/$id/edit'
     | '/works/$id/revisions'
-    | '/users/$id/'
     | '/artists/$id/quotes'
     | '/hashtags/$name/quotes'
+    | '/users/$id/translations'
     | '/works/$id/quotes'
     | '/artists/$id/'
     | '/hashtags/$name/'
     | '/quotes/$id/'
     | '/translations/$id/'
+    | '/users/$id/'
     | '/works/$id/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -392,14 +412,15 @@ export interface FileRouteTypes {
     | '/translations/$id/revisions'
     | '/works/$id/edit'
     | '/works/$id/revisions'
-    | '/users/$id'
     | '/artists/$id/quotes'
     | '/hashtags/$name/quotes'
+    | '/users/$id/translations'
     | '/works/$id/quotes'
     | '/artists/$id'
     | '/hashtags/$name'
     | '/quotes/$id'
     | '/translations/$id'
+    | '/users/$id'
     | '/works/$id'
   id:
     | '__root__'
@@ -426,17 +447,19 @@ export interface FileRouteTypes {
     | '/translations/$id/_details'
     | '/translations/$id/edit'
     | '/translations/$id/revisions'
+    | '/users/$id/_details'
     | '/works/$id/_details'
     | '/works/$id/edit'
     | '/works/$id/revisions'
-    | '/users/$id/'
     | '/artists/$id/_details/quotes'
     | '/hashtags/$name/_details/quotes'
+    | '/users/$id/_details/translations'
     | '/works/$id/_details/quotes'
     | '/artists/$id/_details/'
     | '/hashtags/$name/_details/'
     | '/quotes/$id/_details/'
     | '/translations/$id/_details/'
+    | '/users/$id/_details/'
     | '/works/$id/_details/'
   fileRoutesById: FileRoutesById
 }
@@ -464,10 +487,10 @@ export interface RootRouteChildren {
   TranslationsIdDetailsRoute: typeof TranslationsIdDetailsRouteWithChildren
   TranslationsIdEditRoute: typeof TranslationsIdEditRoute
   TranslationsIdRevisionsRoute: typeof TranslationsIdRevisionsRoute
+  UsersIdDetailsRoute: typeof UsersIdDetailsRouteWithChildren
   WorksIdDetailsRoute: typeof WorksIdDetailsRouteWithChildren
   WorksIdEditRoute: typeof WorksIdEditRoute
   WorksIdRevisionsRoute: typeof WorksIdRevisionsRoute
-  UsersIdIndexRoute: typeof UsersIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -633,11 +656,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TranslationsIdRevisionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/users/$id/': {
-      id: '/users/$id/'
+    '/users/$id/_details': {
+      id: '/users/$id/_details'
       path: '/users/$id'
-      fullPath: '/users/$id/'
-      preLoaderRoute: typeof UsersIdIndexRouteImport
+      fullPath: '/users/$id'
+      preLoaderRoute: typeof UsersIdDetailsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/works/$id/_details': {
@@ -702,6 +725,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/translations/$id/'
       preLoaderRoute: typeof TranslationsIdDetailsIndexRouteImport
       parentRoute: typeof TranslationsIdDetailsRoute
+    }
+    '/users/$id/_details/': {
+      id: '/users/$id/_details/'
+      path: '/'
+      fullPath: '/users/$id/'
+      preLoaderRoute: typeof UsersIdDetailsIndexRouteImport
+      parentRoute: typeof UsersIdDetailsRoute
+    }
+    '/users/$id/_details/translations': {
+      id: '/users/$id/_details/translations'
+      path: '/translations'
+      fullPath: '/users/$id/translations'
+      preLoaderRoute: typeof UsersIdDetailsTranslationsRouteImport
+      parentRoute: typeof UsersIdDetailsRoute
     }
     '/works/$id/_details/': {
       id: '/works/$id/_details/'
@@ -771,6 +808,20 @@ const TranslationsIdDetailsRouteWithChildren =
     TranslationsIdDetailsRouteChildren,
   )
 
+interface UsersIdDetailsRouteChildren {
+  UsersIdDetailsTranslationsRoute: typeof UsersIdDetailsTranslationsRoute
+  UsersIdDetailsIndexRoute: typeof UsersIdDetailsIndexRoute
+}
+
+const UsersIdDetailsRouteChildren: UsersIdDetailsRouteChildren = {
+  UsersIdDetailsTranslationsRoute: UsersIdDetailsTranslationsRoute,
+  UsersIdDetailsIndexRoute: UsersIdDetailsIndexRoute,
+}
+
+const UsersIdDetailsRouteWithChildren = UsersIdDetailsRoute._addFileChildren(
+  UsersIdDetailsRouteChildren,
+)
+
 interface WorksIdDetailsRouteChildren {
   WorksIdDetailsQuotesRoute: typeof WorksIdDetailsQuotesRoute
   WorksIdDetailsIndexRoute: typeof WorksIdDetailsIndexRoute
@@ -809,10 +860,10 @@ const rootRouteChildren: RootRouteChildren = {
   TranslationsIdDetailsRoute: TranslationsIdDetailsRouteWithChildren,
   TranslationsIdEditRoute: TranslationsIdEditRoute,
   TranslationsIdRevisionsRoute: TranslationsIdRevisionsRoute,
+  UsersIdDetailsRoute: UsersIdDetailsRouteWithChildren,
   WorksIdDetailsRoute: WorksIdDetailsRouteWithChildren,
   WorksIdEditRoute: WorksIdEditRoute,
   WorksIdRevisionsRoute: WorksIdRevisionsRoute,
-  UsersIdIndexRoute: UsersIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
