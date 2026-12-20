@@ -18,9 +18,7 @@ export class HashtagListQuery {
 }
 
 @QueryHandler(HashtagListQuery)
-export class HashtagListQueryHandler
-	implements IQueryHandler<HashtagListQuery>
-{
+export class HashtagListQueryHandler implements IQueryHandler<HashtagListQuery> {
 	private static readonly defaultLimit = 10;
 	private static readonly maxLimit = 100;
 	private static readonly maxOffset = 5000;

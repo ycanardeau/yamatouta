@@ -1,6 +1,6 @@
 import {
 	Entity,
-	IdentifiedReference,
+	Ref,
 	ManyToOne,
 	PrimaryKey,
 	Property,
@@ -33,7 +33,7 @@ export abstract class WorkLink
 	id!: number;
 
 	@ManyToOne()
-	relatedWork: IdentifiedReference<Work>;
+	relatedWork: Ref<Work>;
 
 	protected constructor(
 		relatedWork: Work,
@@ -62,7 +62,7 @@ export abstract class WorkLink
 @Entity({ tableName: 'work_links', discriminatorValue: EntryType.Quote })
 export class QuoteWorkLink extends WorkLink {
 	@ManyToOne()
-	quote: IdentifiedReference<Quote>;
+	quote: Ref<Quote>;
 
 	constructor(
 		quote: Quote,
@@ -81,7 +81,7 @@ export class QuoteWorkLink extends WorkLink {
 @Entity({ tableName: 'work_links', discriminatorValue: EntryType.Translation })
 export class TranslationWorkLink extends WorkLink {
 	@ManyToOne()
-	translation: IdentifiedReference<Translation>;
+	translation: Ref<Translation>;
 
 	constructor(
 		translation: Translation,
@@ -100,7 +100,7 @@ export class TranslationWorkLink extends WorkLink {
 @Entity({ tableName: 'work_links', discriminatorValue: EntryType.Work })
 export class WorkWorkLink extends WorkLink {
 	@ManyToOne()
-	work: IdentifiedReference<Work>;
+	work: Ref<Work>;
 
 	constructor(
 		work: Work,

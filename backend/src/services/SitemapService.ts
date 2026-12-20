@@ -91,15 +91,12 @@ export class SitemapService {
 				),
 			]);
 
-		const items: SitemapItemLoose[] = ([] as Entry[])
-			.concat(artists)
-			.concat(quotes)
-			.concat(translations)
-			.concat(works)
-			.map((entry) => ({
-				url: EntryUrlMapper.details(entry),
-				lastmodISO: entry.updatedAt.toISOString(),
-			}));
+		const items: SitemapItemLoose[] = (
+			[...artists, ...quotes, ...translations, ...works] as Entry[]
+		).map((entry) => ({
+			url: EntryUrlMapper.details(entry),
+			lastmodISO: entry.updatedAt.toISOString(),
+		}));
 
 		for (const item of items) sms.write(item);
 

@@ -5,18 +5,18 @@ import { MikroORM, RequestContext } from '@mikro-orm/core';
 import { EntityManager } from '@mikro-orm/mariadb';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
-import connectSessionKnex from 'connect-session-knex';
+import { ConnectSessionKnexStore } from 'connect-session-knex';
 import cookieParser from 'cookie-parser';
 import crypto from 'crypto';
 import csurf from 'csurf';
 import { NextFunction, Request, Response } from 'express';
 import session from 'express-session';
+import { readFile } from 'fs/promises';
+import handlebars from 'handlebars';
 import helmet from 'helmet';
 import { IncomingMessage, ServerResponse } from 'http';
 import passport from 'passport';
 import { join } from 'path';
-
-const KnexSessionStore = connectSessionKnex(session);
 
 async function bootstrap(): Promise<void> {
 	const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -55,6 +55,24 @@ async function bootstrap(): Promise<void> {
 
 	app.useStaticAssets(config.clientBuildPath, { index: false });
 	app.setBaseViewsDir(join(__dirname, '..', 'views'));
+	const templates = new Map<string, HandlebarsTemplateDelegate>();
+	app.engine(
+		'hbs',
+		(
+			path: string,
+			options: object,
+			callback: (e: unknown, rendered?: string) => void,
+		): void => {
+			(async (): Promise<string> => {
+				let template = templates.get(path);
+				if (!template) {
+					template = handlebars.compile(await readFile(path, 'utf8'));
+					templates.set(path, template);
+				}
+				return template(options);
+			})().then((rendered) => callback(null, rendered), callback);
+		},
+	);
 	app.setViewEngine('hbs');
 
 	app.enableCors({
@@ -77,8 +95,8 @@ async function bootstrap(): Promise<void> {
 			secret: config.session.secret,
 			resave: false,
 			saveUninitialized: false,
-			store: new KnexSessionStore({
-				knex: app.get(EntityManager).getKnex() as unknown as any,
+			store: new ConnectSessionKnexStore({
+				knex: app.get(EntityManager).getKnex(),
 			}),
 		}),
 	);

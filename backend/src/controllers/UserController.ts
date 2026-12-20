@@ -20,7 +20,7 @@ export class UserController {
 		});
 	}
 
-	@Get(':id*')
+	@Get(':id{/*path}')
 	async details(
 		@GetPermissionContext() permissionContext: PermissionContext,
 		@Param('id', ParseIntPipe) id: number,

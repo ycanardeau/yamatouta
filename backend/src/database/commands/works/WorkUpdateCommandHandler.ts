@@ -24,9 +24,7 @@ export class WorkUpdateCommand {
 }
 
 @CommandHandler(WorkUpdateCommand)
-export class WorkUpdateCommandHandler
-	implements ICommandHandler<WorkUpdateCommand>
-{
+export class WorkUpdateCommandHandler implements ICommandHandler<WorkUpdateCommand> {
 	static readonly populate = [
 		'searchIndex',
 		'webLinks',
@@ -68,7 +66,7 @@ export class WorkUpdateCommandHandler
 				: await this.workRepo.findOneOrFail(
 						{ id: params.id },
 						{ populate: WorkUpdateCommandHandler.populate },
-				  );
+					);
 
 			permissionContext.verifyDeletedAndHidden(work);
 

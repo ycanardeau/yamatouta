@@ -22,9 +22,7 @@ export class UserCreateCommand {
 }
 
 @CommandHandler(UserCreateCommand)
-export class UserCreateCommandHandler
-	implements ICommandHandler<UserCreateCommand>
-{
+export class UserCreateCommandHandler implements ICommandHandler<UserCreateCommand> {
 	constructor(
 		private readonly em: EntityManager,
 		@InjectRepository(User)
@@ -78,7 +76,7 @@ export class UserCreateCommandHandler
 
 			user.updateSearchIndex(this.ngramConverter);
 
-			this.userRepo.persist(user);
+			em.persist(user);
 
 			const auditLogEntry = new UserAuditLogEntry({
 				action: AuditedAction.User_Create,

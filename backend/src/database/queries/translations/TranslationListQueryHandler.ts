@@ -20,9 +20,7 @@ export class TranslationListQuery {
 }
 
 @QueryHandler(TranslationListQuery)
-export class TranslationListQueryHandler
-	implements IQueryHandler<TranslationListQuery>
-{
+export class TranslationListQueryHandler implements IQueryHandler<TranslationListQuery> {
 	private static readonly defaultLimit = 10;
 	private static readonly maxLimit = 100;
 	private static readonly maxOffset = 5000;
@@ -214,7 +212,7 @@ export class TranslationListQueryHandler
 					? Math.min(
 							params.limit,
 							TranslationListQueryHandler.maxLimit,
-					  )
+						)
 					: TranslationListQueryHandler.defaultLimit,
 			);
 

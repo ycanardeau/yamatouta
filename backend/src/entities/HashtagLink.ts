@@ -1,6 +1,6 @@
 import {
 	Entity,
-	IdentifiedReference,
+	Ref,
 	ManyToOne,
 	PrimaryKey,
 	Property,
@@ -28,7 +28,7 @@ export abstract class HashtagLink
 	createdAt = new Date();
 
 	@ManyToOne()
-	relatedHashtag: IdentifiedReference<Hashtag>;
+	relatedHashtag: Ref<Hashtag>;
 
 	@Property({ length: 100 })
 	label: string;

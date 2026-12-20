@@ -41,9 +41,7 @@ export class UserAuthenticateCommand {
 }
 
 @CommandHandler(UserAuthenticateCommand)
-export class UserAuthenticateCommandHandler
-	implements ICommandHandler<UserAuthenticateCommand>
-{
+export class UserAuthenticateCommandHandler implements ICommandHandler<UserAuthenticateCommand> {
 	constructor(
 		private readonly em: EntityManager,
 		@InjectRepository(User)

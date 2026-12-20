@@ -1,4 +1,3 @@
-import { Configuration } from '@mikro-orm/core';
 import Joi from 'joi';
 import { resolve } from 'path';
 
@@ -11,7 +10,7 @@ interface IConfig {
 		readonly allowedOrigins: string[];
 	};
 	readonly db: {
-		readonly connection: keyof typeof Configuration.PLATFORMS;
+		readonly connection: 'mariadb';
 		readonly database: string;
 		readonly debug: boolean;
 		readonly username: string;
@@ -39,9 +38,7 @@ const schema = Joi.object<IConfig>({
 		allowedOrigins: Joi.array().items(Joi.string().required()),
 	}),
 	db: Joi.object({
-		connection: Joi.string()
-			.required()
-			.valid(...Object.keys(Configuration.PLATFORMS)),
+		connection: Joi.string().required().valid('mariadb'),
 		database: Joi.string().required(),
 		debug: Joi.boolean().required(),
 		username: Joi.string().required(),
@@ -66,7 +63,7 @@ const config = ((): IConfig => {
 
 	const result = schema.validate(value, { convert: true });
 
-	if (!result.value) throw new Error(result.error.details[0].message);
+	if (!result.value) throw new Error(result.error?.details[0].message);
 
 	return {
 		...result.value,

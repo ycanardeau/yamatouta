@@ -11,7 +11,9 @@
 		<meta property='og:image' content='{{image}}' />
 		<meta name='eui-style-insert' />
 		<script type='module' crossorigin src='{{script}}'></script>
-		<link rel='stylesheet' href='{{style}}' />
+		{{#each styles}}
+			<link rel='stylesheet' href='{{this}}' />
+		{{/each}}
 	</head>
 	<body>
 		<noscript>You need to enable JavaScript to run this app.</noscript>

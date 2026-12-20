@@ -1,6 +1,6 @@
 import {
 	Entity,
-	IdentifiedReference,
+	Ref,
 	ManyToOne,
 	PrimaryKey,
 	Property,
@@ -29,7 +29,7 @@ export class WebAddress implements IReferenceCount {
 	scheme: string;
 
 	@ManyToOne()
-	host: IdentifiedReference<WebAddressHost>;
+	host: Ref<WebAddressHost>;
 
 	@Property()
 	port: string;
@@ -47,7 +47,7 @@ export class WebAddress implements IReferenceCount {
 	referenceCount = 0;
 
 	@ManyToOne()
-	actor: IdentifiedReference<User>;
+	actor: Ref<User>;
 
 	constructor(url: URL, host: WebAddressHost, actor: User) {
 		this.url = url.href;

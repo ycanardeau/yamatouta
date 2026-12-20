@@ -23,9 +23,7 @@ export class ArtistUpdateCommand {
 }
 
 @CommandHandler(ArtistUpdateCommand)
-export class ArtistUpdateCommandHandler
-	implements ICommandHandler<ArtistUpdateCommand>
-{
+export class ArtistUpdateCommandHandler implements ICommandHandler<ArtistUpdateCommand> {
 	static readonly populate = [
 		'searchIndex',
 		'webLinks',
@@ -64,7 +62,7 @@ export class ArtistUpdateCommandHandler
 				: await this.artistRepo.findOneOrFail(
 						{ id: params.id },
 						{ populate: ArtistUpdateCommandHandler.populate },
-				  );
+					);
 
 			permissionContext.verifyDeletedAndHidden(artist);
 

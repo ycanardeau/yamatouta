@@ -7,8 +7,8 @@
 		"allowedOrigins": ["http://localhost:3000"]
 	},
 	"db": {
-		"connection": "sqlite",
-		"database": ":memory:",
+		"connection": "mariadb",
+		"database": "yamatouta_test",
 		"debug": true,
 		"username": "",
 		"password": ""

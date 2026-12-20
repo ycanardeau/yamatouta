@@ -29,9 +29,7 @@ export class QuoteUpdateCommand {
 }
 
 @CommandHandler(QuoteUpdateCommand)
-export class QuoteUpdateCommandHandler
-	implements ICommandHandler<QuoteUpdateCommand>
-{
+export class QuoteUpdateCommandHandler implements ICommandHandler<QuoteUpdateCommand> {
 	static readonly populate = [
 		'searchIndex',
 		'artist',
@@ -96,7 +94,7 @@ export class QuoteUpdateCommandHandler
 				: await this.quoteRepo.findOneOrFail(
 						{ id: params.id },
 						{ populate: QuoteUpdateCommandHandler.populate },
-				  );
+					);
 
 			permissionContext.verifyDeletedAndHidden(quote);
 

@@ -2,7 +2,10 @@ import { QuoteOptionalField } from '@/models/quotes/QuoteOptionalField';
 import Joi from 'joi';
 
 export class QuoteGetParams {
-	constructor(readonly id: number, readonly fields?: QuoteOptionalField[]) {}
+	constructor(
+		readonly id: number,
+		readonly fields?: QuoteOptionalField[],
+	) {}
 
 	static readonly schema = Joi.object<QuoteGetParams>({
 		id: Joi.number().required(),

@@ -4,7 +4,7 @@ import { User } from '@/entities/User';
 import { EntryWithRevisions } from '@/models/Entry';
 import { RevisionEvent } from '@/models/RevisionEvent';
 import { Snapshot } from '@/models/snapshots/Snapshot';
-import { EntityManager } from '@mikro-orm/core';
+import { Collection, EntityManager } from '@mikro-orm/core';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import _ from 'lodash';
 
@@ -21,15 +21,16 @@ export class RevisionService {
 		//
 		// return revisions[0] /* NOTE: Do not use .at(0) for now. */;
 
-		const revisions = (await entry.revisions.loadItems()) as Revision<
-			EntryWithRevisions,
-			Snapshot
-		>[];
+		const revisions = await (
+			entry.revisions as Collection<
+				Revision<EntryWithRevisions, Snapshot>
+			>
+		).loadItems();
 
 		return _.chain(revisions)
 			.filter((revision) => !revision.deleted)
 			.orderBy((revision) => revision.version, 'desc')
-			.value()[0] /* NOTE: Do not use .at(0) for now. */;
+			.value()[0]; /* NOTE: Do not use .at(0) for now. */
 	}
 
 	async create(
@@ -57,7 +58,7 @@ export class RevisionService {
 					throw new Error('Something went wrong.');
 
 				const initialCommit = new Commit();
-				const actor = await entry.actor.load();
+				const actor = await entry.actor.loadOrFail();
 
 				const initialRevision = entry.createRevision(
 					initialCommit,
@@ -78,8 +79,8 @@ export class RevisionService {
 				// The structure of snapshots classes has changed after the revision was created.
 
 				const [commit, actor] = await Promise.all([
-					latestRevision.commit.load(),
-					latestRevision.actor.load(),
+					latestRevision.commit.loadOrFail(),
+					latestRevision.actor.loadOrFail(),
 				]);
 
 				// Create a new revision from the latest revision.

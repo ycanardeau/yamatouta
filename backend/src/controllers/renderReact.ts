@@ -4,10 +4,10 @@ import { t } from 'i18next';
 import { join } from 'node:path';
 
 const assetManifest: {
-	'index.html': { file: string; css: string[] };
+	'index.html': { file: string; css?: string[] };
 } =
 	// eslint-disable-next-line @typescript-eslint/no-var-requires
-	require(`${config.clientBuildPath}/manifest.json`);
+	require(`${config.clientBuildPath}/.vite/manifest.json`);
 
 interface IPageMetadata {
 	title?: string;
@@ -28,7 +28,9 @@ export const renderReact = (
 		description: pageMetadata.description || t('meta.description'),
 		image: pageMetadata.image,
 		script: join('/', assetManifest['index.html'].file),
-		style: join('/', assetManifest['index.html'].css[0]),
+		styles: (assetManifest['index.html'].css ?? []).map((css) =>
+			join('/', css),
+		),
 		gaMeasurementId: config.gaMeasurementId,
 	});
 };

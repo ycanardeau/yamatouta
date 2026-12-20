@@ -7,5 +7,4 @@ export interface IEntryWithHidden {
 }
 
 export interface IEntryWithDeletedAndHidden
-	extends IEntryWithDeleted,
-		IEntryWithHidden {}
+	extends IEntryWithDeleted, IEntryWithHidden {}

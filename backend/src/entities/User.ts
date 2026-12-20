@@ -1,7 +1,7 @@
 import {
 	Entity,
 	Enum,
-	IdentifiedReference,
+	Ref,
 	Index,
 	OneToOne,
 	PrimaryKey,
@@ -84,7 +84,7 @@ export class User implements IEntryWithSearchIndex<UserSearchIndex> {
 	userGroup = UserGroup.User;
 
 	@OneToOne(() => UserSearchIndex, (searchIndex) => searchIndex.user)
-	searchIndex: IdentifiedReference<UserSearchIndex>;
+	searchIndex: Ref<UserSearchIndex>;
 
 	constructor({
 		name,

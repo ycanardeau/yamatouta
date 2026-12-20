@@ -21,9 +21,7 @@ export class UserUpdateCommand {
 }
 
 @CommandHandler(UserUpdateCommand)
-export class UserUpdateCommandHandler
-	implements ICommandHandler<UserUpdateCommand>
-{
+export class UserUpdateCommandHandler implements ICommandHandler<UserUpdateCommand> {
 	constructor(
 		private readonly em: EntityManager,
 		@InjectRepository(User)

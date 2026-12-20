@@ -1,6 +1,6 @@
 import {
 	Entity,
-	IdentifiedReference,
+	Ref,
 	ManyToOne,
 	PrimaryKey,
 	Property,
@@ -34,7 +34,7 @@ export class Hashtag implements IReferenceCount {
 	referenceCount = 0;
 
 	@ManyToOne()
-	actor: IdentifiedReference<User>;
+	actor: Ref<User>;
 
 	constructor(name: string, actor: User) {
 		this.name = name;

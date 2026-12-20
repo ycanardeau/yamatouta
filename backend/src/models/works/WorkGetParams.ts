@@ -2,7 +2,10 @@ import { WorkOptionalField } from '@/models/works/WorkOptionalField';
 import Joi from 'joi';
 
 export class WorkGetParams {
-	constructor(readonly id: number, readonly fields?: WorkOptionalField[]) {}
+	constructor(
+		readonly id: number,
+		readonly fields?: WorkOptionalField[],
+	) {}
 
 	static readonly schema = Joi.object<WorkGetParams>({
 		id: Joi.number().required(),

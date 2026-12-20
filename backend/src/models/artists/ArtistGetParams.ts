@@ -2,7 +2,10 @@ import { ArtistOptionalField } from '@/models/artists/ArtistOptionalField';
 import Joi from 'joi';
 
 export class ArtistGetParams {
-	constructor(readonly id: number, readonly fields?: ArtistOptionalField[]) {}
+	constructor(
+		readonly id: number,
+		readonly fields?: ArtistOptionalField[],
+	) {}
 
 	static readonly schema = Joi.object<ArtistGetParams>({
 		id: Joi.number().required(),

@@ -25,7 +25,7 @@ export class QuoteController {
 		return renderReact(response);
 	}
 
-	@Get(':id*')
+	@Get(':id{/*path}')
 	async details(
 		@GetPermissionContext() permissionContext: PermissionContext,
 		@Param('id', ParseIntPipe) id: number,

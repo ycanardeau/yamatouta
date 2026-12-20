@@ -8,9 +8,7 @@ export class UserGetCurrentQuery {
 }
 
 @QueryHandler(UserGetCurrentQuery)
-export class UserGetCurrentQueryHandler
-	implements IQueryHandler<UserGetCurrentQuery>
-{
+export class UserGetCurrentQueryHandler implements IQueryHandler<UserGetCurrentQuery> {
 	constructor() {}
 
 	async execute(query: UserGetCurrentQuery): Promise<AuthenticatedUserDto> {

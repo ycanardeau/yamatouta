@@ -1,6 +1,6 @@
 import {
 	Entity,
-	IdentifiedReference,
+	Ref,
 	ManyToOne,
 	PrimaryKey,
 	Property,
@@ -32,7 +32,7 @@ export abstract class ArtistLink
 	createdAt = new Date();
 
 	@ManyToOne()
-	relatedArtist: IdentifiedReference<Artist>;
+	relatedArtist: Ref<Artist>;
 
 	protected constructor(
 		relatedArtist: Artist,
@@ -61,7 +61,7 @@ export abstract class ArtistLink
 @Entity({ tableName: 'artist_links', discriminatorValue: EntryType.Artist })
 export class ArtistArtistLink extends ArtistLink {
 	@ManyToOne()
-	artist: IdentifiedReference<Artist>;
+	artist: Ref<Artist>;
 
 	constructor(
 		artist: Artist,
@@ -80,7 +80,7 @@ export class ArtistArtistLink extends ArtistLink {
 @Entity({ tableName: 'artist_links', discriminatorValue: EntryType.Work })
 export class WorkArtistLink extends ArtistLink {
 	@ManyToOne()
-	work: IdentifiedReference<Work>;
+	work: Ref<Work>;
 
 	constructor(
 		work: Work,

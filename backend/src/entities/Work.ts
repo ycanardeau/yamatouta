@@ -2,7 +2,7 @@ import {
 	Collection,
 	Entity,
 	Enum,
-	IdentifiedReference,
+	Ref,
 	Index,
 	ManyToOne,
 	OneToMany,
@@ -87,10 +87,10 @@ export class Work
 	translationLinks = new Collection<TranslationWorkLink>(this);
 
 	@ManyToOne()
-	actor: IdentifiedReference<User>;
+	actor: Ref<User>;
 
 	@OneToOne(() => WorkSearchIndex, (searchIndex) => searchIndex.work)
-	searchIndex: IdentifiedReference<WorkSearchIndex>;
+	searchIndex: Ref<WorkSearchIndex>;
 
 	constructor(actor: User) {
 		this.actor = Reference.create(actor);

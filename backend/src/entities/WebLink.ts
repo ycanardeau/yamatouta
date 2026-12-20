@@ -1,7 +1,7 @@
 import {
 	Entity,
 	Enum,
-	IdentifiedReference,
+	Ref,
 	ManyToOne,
 	PrimaryKey,
 	Property,
@@ -28,7 +28,7 @@ export abstract class WebLink implements IWebLink, IContentEquatable<IWebLink> {
 	id!: number;
 
 	@ManyToOne()
-	address: IdentifiedReference<WebAddress>;
+	address: Ref<WebAddress>;
 
 	@Property()
 	title: string;
@@ -70,7 +70,7 @@ export abstract class WebLink implements IWebLink, IContentEquatable<IWebLink> {
 @Entity({ tableName: 'web_links', discriminatorValue: EntryType.Translation })
 export class TranslationWebLink extends WebLink {
 	@ManyToOne()
-	translation: IdentifiedReference<Translation>;
+	translation: Ref<Translation>;
 
 	constructor(
 		translation: Translation,
@@ -87,7 +87,7 @@ export class TranslationWebLink extends WebLink {
 @Entity({ tableName: 'web_links', discriminatorValue: EntryType.Artist })
 export class ArtistWebLink extends WebLink {
 	@ManyToOne()
-	artist: IdentifiedReference<Artist>;
+	artist: Ref<Artist>;
 
 	constructor(
 		artist: Artist,
@@ -104,7 +104,7 @@ export class ArtistWebLink extends WebLink {
 @Entity({ tableName: 'web_links', discriminatorValue: EntryType.Quote })
 export class QuoteWebLink extends WebLink {
 	@ManyToOne()
-	quote: IdentifiedReference<Quote>;
+	quote: Ref<Quote>;
 
 	constructor(
 		quote: Quote,
@@ -121,7 +121,7 @@ export class QuoteWebLink extends WebLink {
 @Entity({ tableName: 'web_links', discriminatorValue: EntryType.Work })
 export class WorkWebLink extends WebLink {
 	@ManyToOne()
-	work: IdentifiedReference<Work>;
+	work: Ref<Work>;
 
 	constructor(
 		work: Work,

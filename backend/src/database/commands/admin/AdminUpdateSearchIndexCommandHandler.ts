@@ -19,9 +19,7 @@ export class AdminUpdateSearchIndexCommand {
 }
 
 @CommandHandler(AdminUpdateSearchIndexCommand)
-export class AdminUpdateSearchIndexCommandHandler
-	implements ICommandHandler<AdminUpdateSearchIndexCommand>
-{
+export class AdminUpdateSearchIndexCommandHandler implements ICommandHandler<AdminUpdateSearchIndexCommand> {
 	private static readonly chunkSize = 1000;
 
 	constructor(
@@ -91,7 +89,7 @@ export class AdminUpdateSearchIndexCommandHandler
 												headword: '',
 												reading: '',
 												yamatokotoba: '',
-										  },
+											},
 								),
 							},
 							{

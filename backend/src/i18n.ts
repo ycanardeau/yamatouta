@@ -13,7 +13,9 @@ i18n.init({
 		locales.map((locale) => [
 			locale,
 			{
-				translation: require(`${config.clientBuildPath}/locales/${locale}/translation.json`),
+				translation: require(
+					`${config.clientBuildPath}/locales/${locale}/translation.json`,
+				),
 			},
 		]),
 	),

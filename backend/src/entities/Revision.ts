@@ -1,7 +1,7 @@
 import {
 	Entity,
 	Enum,
-	IdentifiedReference,
+	Ref,
 	ManyToOne,
 	PrimaryKey,
 	Property,
@@ -38,10 +38,10 @@ export abstract class Revision<
 	id!: number;
 
 	@ManyToOne()
-	commit: IdentifiedReference<Commit>;
+	commit: Ref<Commit>;
 
 	@ManyToOne()
-	actor: IdentifiedReference<User>;
+	actor: Ref<User>;
 
 	@Property()
 	createdAt = new Date();
@@ -95,7 +95,7 @@ export class TranslationRevision extends Revision<
 	TranslationSnapshot
 > {
 	@ManyToOne()
-	translation: IdentifiedReference<Translation>;
+	translation: Ref<Translation>;
 
 	constructor(
 		translation: Translation,
@@ -119,7 +119,7 @@ export class TranslationRevision extends Revision<
 @Entity({ tableName: 'revisions', discriminatorValue: EntryType.Artist })
 export class ArtistRevision extends Revision<Artist, ArtistSnapshot> {
 	@ManyToOne()
-	artist: IdentifiedReference<Artist>;
+	artist: Ref<Artist>;
 
 	constructor(
 		artist: Artist,
@@ -143,7 +143,7 @@ export class ArtistRevision extends Revision<Artist, ArtistSnapshot> {
 @Entity({ tableName: 'revisions', discriminatorValue: EntryType.Quote })
 export class QuoteRevision extends Revision<Quote, QuoteSnapshot> {
 	@ManyToOne()
-	quote: IdentifiedReference<Quote>;
+	quote: Ref<Quote>;
 
 	constructor(
 		quote: Quote,
@@ -167,7 +167,7 @@ export class QuoteRevision extends Revision<Quote, QuoteSnapshot> {
 @Entity({ tableName: 'revisions', discriminatorValue: EntryType.Work })
 export class WorkRevision extends Revision<Work, WorkSnapshot> {
 	@ManyToOne()
-	work: IdentifiedReference<Work>;
+	work: Ref<Work>;
 
 	constructor(
 		work: Work,

@@ -3,7 +3,7 @@ import {
 	Embedded,
 	Entity,
 	Enum,
-	IdentifiedReference,
+	Ref,
 	Index,
 	ManyToOne,
 	OneToMany,
@@ -74,13 +74,13 @@ export class Translation
 	inishienomanabi_tags: string[] = [];
 
 	@ManyToOne()
-	actor!: IdentifiedReference<User>;
+	actor!: Ref<User>;
 
 	@OneToOne(
 		() => TranslationSearchIndex,
 		(searchIndex) => searchIndex.translation,
 	)
-	searchIndex: IdentifiedReference<TranslationSearchIndex>;
+	searchIndex: Ref<TranslationSearchIndex>;
 
 	@Property()
 	version = 0;

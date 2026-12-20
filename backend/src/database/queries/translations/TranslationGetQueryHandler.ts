@@ -16,9 +16,7 @@ export class TranslationGetQuery {
 }
 
 @QueryHandler(TranslationGetQuery)
-export class TranslationGetQueryHandler
-	implements IQueryHandler<TranslationGetQuery>
-{
+export class TranslationGetQueryHandler implements IQueryHandler<TranslationGetQuery> {
 	constructor(
 		@InjectRepository(Translation)
 		private readonly translationRepo: EntityRepository<Translation>,

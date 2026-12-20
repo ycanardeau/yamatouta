@@ -19,9 +19,7 @@ export class AdminCreateMissingRevisionsCommand {
 }
 
 @CommandHandler(AdminCreateMissingRevisionsCommand)
-export class AdminCreateMissingRevisionsCommandHandler
-	implements ICommandHandler<AdminCreateMissingRevisionsCommand>
-{
+export class AdminCreateMissingRevisionsCommandHandler implements ICommandHandler<AdminCreateMissingRevisionsCommand> {
 	private static readonly chunkSize = 1000;
 
 	constructor(private readonly em: EntityManager) {}

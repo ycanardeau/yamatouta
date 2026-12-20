@@ -2,13 +2,15 @@ import { RevisionDto } from '@/dto/RevisionDto';
 import { SearchResultDto } from '@/dto/SearchResultDto';
 import { Artist } from '@/entities/Artist';
 import { Quote } from '@/entities/Quote';
+import { Revision } from '@/entities/Revision';
 import { Translation } from '@/entities/Translation';
 import { Work } from '@/entities/Work';
 import { EntryWithRevisions } from '@/models/Entry';
 import { EntryListRevisionsParams } from '@/models/EntryListRevisionsParams';
 import { Permission } from '@/models/Permission';
+import { Snapshot } from '@/models/snapshots/Snapshot';
 import { PermissionContext } from '@/services/PermissionContext';
-import { EntityRepository, QueryOrder } from '@mikro-orm/core';
+import { Collection, EntityRepository, QueryOrder } from '@mikro-orm/core';
 import { InjectRepository } from '@mikro-orm/nestjs';
 import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 
@@ -34,7 +36,11 @@ abstract class EntryListRevisionsQueryHandler<
 
 		permissionContext.verifyDeletedAndHidden(entry);
 
-		const revisions = await entry.revisions.matching({
+		const revisions = await (
+			entry.revisions as Collection<
+				Revision<EntryWithRevisions, Snapshot>
+			>
+		).matching({
 			where: {
 				deleted: false,
 				hidden: false,

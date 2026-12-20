@@ -23,11 +23,9 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
 
 	// TODO: Replace with RateLimiterRedis.
 	private readonly limiterSlowBruteByIp:
-		| RateLimiterMemory
-		| RateLimiterMariaDb;
+		RateLimiterMemory | RateLimiterMariaDb;
 	private readonly limiterConsecutiveFailsByEmailAndIp:
-		| RateLimiterMemory
-		| RateLimiterMariaDb;
+		RateLimiterMemory | RateLimiterMariaDb;
 
 	constructor(
 		private readonly authenticateUserCommandHandler: UserAuthenticateCommandHandler,
@@ -66,17 +64,17 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
 				: new RateLimiterMariaDb({
 						...mariaDbOptions,
 						...limiterSlowBruteByIpOptions,
-				  });
+					});
 
 		this.limiterConsecutiveFailsByEmailAndIp =
 			process.env.NODE_ENV === 'test'
 				? new RateLimiterMemory(
 						limiterConsecutiveFailsByEmailAndIpOptions,
-				  )
+					)
 				: new RateLimiterMariaDb({
 						...mariaDbOptions,
 						...limiterConsecutiveFailsByEmailAndIpOptions,
-				  });
+					});
 	}
 
 	async validate(

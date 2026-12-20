@@ -4,7 +4,4 @@ import { TranslationSnapshot } from '@/models/snapshots/TranslationSnapshot';
 import { WorkSnapshot } from '@/models/snapshots/WorkSnapshot';
 
 export type Snapshot =
-	| TranslationSnapshot
-	| ArtistSnapshot
-	| QuoteSnapshot
-	| WorkSnapshot;
+	TranslationSnapshot | ArtistSnapshot | QuoteSnapshot | WorkSnapshot;

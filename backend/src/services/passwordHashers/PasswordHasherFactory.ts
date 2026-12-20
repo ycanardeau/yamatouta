@@ -12,6 +12,7 @@ export class PasswordHasherFactory {
 
 			// TODO: Remove.
 			case PasswordHashAlgorithm.Inishienomanabi:
+				// eslint-disable-next-line no-case-declarations
 				const { InishienomanabiPasswordHasher } =
 					// eslint-disable-next-line @typescript-eslint/no-var-requires
 					require('./InishienomanabiPasswordHasher');

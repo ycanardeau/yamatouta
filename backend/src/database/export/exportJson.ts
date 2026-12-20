@@ -55,7 +55,7 @@ const exportEntries = async <
 ): Promise<IExportResult<TDto>> => {
 	const items: (TDto & IExportedEntry)[] = [];
 
-	for (let lastId = 0; ; ) {
+	for (let lastId = 0; ;) {
 		const entries = await em.find(
 			entityName,
 			{ $and: [where, { id: { $gt: lastId } }] } as FilterQuery<TEntry>,

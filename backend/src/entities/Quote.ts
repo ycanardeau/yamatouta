@@ -3,7 +3,7 @@ import {
 	Embedded,
 	Entity,
 	Enum,
-	IdentifiedReference,
+	Ref,
 	Index,
 	ManyToOne,
 	OneToMany,
@@ -82,7 +82,7 @@ export class Quote
 	locale!: string;
 
 	@ManyToOne()
-	artist!: IdentifiedReference<Artist>;
+	artist!: Ref<Artist>;
 
 	@Property()
 	sourceUrl = '';
@@ -109,10 +109,10 @@ export class Quote
 	customArtistName = '';
 
 	@ManyToOne()
-	actor: IdentifiedReference<User>;
+	actor: Ref<User>;
 
 	@OneToOne(() => QuoteSearchIndex, (searchIndex) => searchIndex.quote)
-	searchIndex: IdentifiedReference<QuoteSearchIndex>;
+	searchIndex: Ref<QuoteSearchIndex>;
 
 	@OneToMany(() => QuoteHashtagLink, (hashtagLink) => hashtagLink.quote)
 	hashtagLinks = new Collection<QuoteHashtagLink>(this);

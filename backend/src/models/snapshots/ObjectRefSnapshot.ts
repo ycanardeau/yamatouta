@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export class ObjectRefSnapshot<TEntry extends { id: number }> {
 	private constructor(readonly id: number) {}
 

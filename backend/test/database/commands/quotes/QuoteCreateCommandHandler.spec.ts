@@ -70,7 +70,7 @@ describe('QuoteCreateCommandHandler', () => {
 			text: 'やまとうた',
 			quoteType: QuoteType.Tanka,
 			locale: 'ja',
-			artistId: 2,
+			artistId: artist.id,
 			webLinks: [],
 			workLinks: [],
 		};

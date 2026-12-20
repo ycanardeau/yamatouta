@@ -24,9 +24,7 @@ export class TranslationUpdateCommand {
 }
 
 @CommandHandler(TranslationUpdateCommand)
-export class TranslationUpdateCommandHandler
-	implements ICommandHandler<TranslationUpdateCommand>
-{
+export class TranslationUpdateCommandHandler implements ICommandHandler<TranslationUpdateCommand> {
 	static readonly populate = [
 		'searchIndex',
 		'webLinks',
@@ -68,7 +66,7 @@ export class TranslationUpdateCommandHandler
 				: await this.translationRepo.findOneOrFail(
 						{ id: params.id },
 						{ populate: TranslationUpdateCommandHandler.populate },
-				  );
+					);
 
 			permissionContext.verifyDeletedAndHidden(translation);
 

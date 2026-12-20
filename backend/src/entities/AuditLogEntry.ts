@@ -1,7 +1,7 @@
 import {
 	Entity,
 	Enum,
-	IdentifiedReference,
+	Ref,
 	ManyToOne,
 	PrimaryKey,
 	Property,
@@ -32,7 +32,7 @@ export abstract class AuditLogEntry {
 	action: AuditedAction;
 
 	@ManyToOne()
-	actor: IdentifiedReference<User>;
+	actor: Ref<User>;
 
 	@Property()
 	actorIp: string;
@@ -70,7 +70,7 @@ export abstract class AuditLogEntry {
 @Entity({ tableName: 'audit_log_entries', discriminatorValue: EntryType.User })
 export class UserAuditLogEntry extends AuditLogEntry {
 	@ManyToOne()
-	user: IdentifiedReference<User>;
+	user: Ref<User>;
 
 	constructor({
 		user,
@@ -105,7 +105,7 @@ export class UserAuditLogEntry extends AuditLogEntry {
 })
 export class TranslationAuditLogEntry extends AuditLogEntry {
 	@ManyToOne()
-	translation: IdentifiedReference<Translation>;
+	translation: Ref<Translation>;
 
 	constructor({
 		translation,
@@ -140,7 +140,7 @@ export class TranslationAuditLogEntry extends AuditLogEntry {
 })
 export class ArtistAuditLogEntry extends AuditLogEntry {
 	@ManyToOne()
-	artist: IdentifiedReference<Artist>;
+	artist: Ref<Artist>;
 
 	constructor({
 		artist,
@@ -175,7 +175,7 @@ export class ArtistAuditLogEntry extends AuditLogEntry {
 })
 export class QuoteAuditLogEntry extends AuditLogEntry {
 	@ManyToOne()
-	quote: IdentifiedReference<Quote>;
+	quote: Ref<Quote>;
 
 	constructor({
 		quote,
@@ -210,7 +210,7 @@ export class QuoteAuditLogEntry extends AuditLogEntry {
 })
 export class WorkAuditLogEntry extends AuditLogEntry {
 	@ManyToOne()
-	work: IdentifiedReference<Work>;
+	work: Ref<Work>;
 
 	constructor({
 		work,

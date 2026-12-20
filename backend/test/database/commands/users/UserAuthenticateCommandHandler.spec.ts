@@ -166,7 +166,7 @@ describe('UserAuthenticateCommandHandler', () => {
 					// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 					password: undefined!,
 				}),
-			).rejects.toThrowError('data and salt arguments required');
+			).rejects.toThrow('data and salt arguments required');
 
 			expect(await em.getRepository(UserAuditLogEntry).count()).toBe(0);
 		});

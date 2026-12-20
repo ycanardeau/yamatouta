@@ -1,12 +1,12 @@
 import config from '@/config';
-import { Options } from '@mikro-orm/core';
+import { MariaDbDriver, Options } from '@mikro-orm/mariadb';
 import { TsMorphMetadataProvider } from '@mikro-orm/reflection';
 import { SqlHighlighter } from '@mikro-orm/sql-highlighter';
 import { Logger } from '@nestjs/common';
 
 const logger = new Logger('MikroORM');
 const options: Options = {
-	type: config.db.connection,
+	driver: MariaDbDriver,
 	dbName: config.db.database,
 	debug: config.db.debug,
 	user: config.db.username,

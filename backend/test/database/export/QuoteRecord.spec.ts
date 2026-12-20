@@ -23,7 +23,7 @@ describe('toQuoteRecord', () => {
 			createdAt: new Date('2022-06-04T10:57:08Z'),
 			updatedAt: new Date('2022-06-05T10:57:08Z'),
 			...quote,
-		} as any);
+		}) as any;
 
 	const webLink = (url: string, title = ''): any => ({
 		id: 1,
