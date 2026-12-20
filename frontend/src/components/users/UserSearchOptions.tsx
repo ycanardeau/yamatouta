@@ -25,7 +25,6 @@ export const UserSearchOptions = observer(
 			<EuiFlexGroup gutterSize="m">
 				<EuiFlexItem>
 					<EuiFieldSearch
-						compressed
 						fullWidth
 						placeholder={t('users.search')}
 						value={store.query}
@@ -36,7 +35,6 @@ export const UserSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="userGroup">
@@ -45,7 +43,6 @@ export const UserSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="userGroup"
 							options={[
 								{
@@ -67,7 +64,6 @@ export const UserSearchOptions = observer(
 
 				<EuiFlexItem grow={false}>
 					<EuiFormControlLayout
-						compressed
 						fullWidth
 						prepend={
 							<EuiFormLabel htmlFor="sort">
@@ -76,7 +72,6 @@ export const UserSearchOptions = observer(
 						}
 					>
 						<EuiSelect
-							compressed
 							id="sort"
 							options={Object.values(UserSortRule).map(
 								(value) => ({

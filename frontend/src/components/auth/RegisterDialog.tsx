@@ -54,7 +54,6 @@ export const RegisterDialog = observer(
 					>
 						<EuiFormRow label={t('auth.email')}>
 							<EuiFieldText
-								compressed
 								name="email"
 								icon="mail"
 								value={store.email}
@@ -66,7 +65,6 @@ export const RegisterDialog = observer(
 
 						<EuiFormRow label={t('auth.username')}>
 							<EuiFieldText
-								compressed
 								name="username"
 								icon="user"
 								value={store.username}
@@ -78,7 +76,6 @@ export const RegisterDialog = observer(
 
 						<EuiFormRow label={t('auth.password')}>
 							<EuiFieldPassword
-								compressed
 								name="password"
 								type="dual"
 								value={store.password}
@@ -91,12 +88,11 @@ export const RegisterDialog = observer(
 				</EuiModalBody>
 
 				<EuiModalFooter>
-					<EuiButtonEmpty size="s" onClick={onClose}>
+					<EuiButtonEmpty onClick={onClose}>
 						{t('shared.cancel')}
 					</EuiButtonEmpty>
 
 					<EuiButton
-						size="s"
 						type="submit"
 						form={modalFormId}
 						disabled={!store.isValid || store.submitting}

@@ -19,7 +19,7 @@ const WorkBasicInfo = ({ work }: WorkBasicInfoProps): React.ReactElement => {
 	return (
 		<>
 			<div style={{ maxWidth: '400px' }}>
-				<EuiDescriptionList type="column" compressed>
+				<EuiDescriptionList type="column">
 					<EuiDescriptionListTitle>
 						{t('works.name')}
 					</EuiDescriptionListTitle>

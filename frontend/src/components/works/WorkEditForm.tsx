@@ -50,7 +50,6 @@ export const WorkEditForm = observer(
 				>
 					<EuiFormRow label={t('works.name')}>
 						<EuiFieldText
-							compressed
 							name="name"
 							value={store.name}
 							onChange={(e): void =>
@@ -61,7 +60,6 @@ export const WorkEditForm = observer(
 
 					<EuiFormRow label={t('works.workType')}>
 						<EuiSelect
-							compressed
 							name="workType"
 							options={Object.values(WorkType).map((value) => ({
 								value: value,
@@ -90,7 +88,6 @@ export const WorkEditForm = observer(
 
 				<div>
 					<EuiButton
-						size="s"
 						type="submit"
 						form={modalFormId}
 						disabled={!store.isValid || store.submitting}
@@ -99,7 +96,6 @@ export const WorkEditForm = observer(
 					</EuiButton>
 					&emsp;
 					<EuiButtonEmpty
-						size="s"
 						href={work ? EntryUrlMapper.details(work) : '/works'}
 						onClick={(
 							e: React.MouseEvent<HTMLAnchorElement>,

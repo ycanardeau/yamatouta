@@ -32,7 +32,6 @@ const TranslationIndex = observer((): React.ReactElement => {
 				pageTitle: t('shared.words'),
 				rightSideItems: [
 					<EuiButton
-						size="s"
 						href="/translations/create"
 						onClick={(e: any): void => {
 							e.preventDefault();

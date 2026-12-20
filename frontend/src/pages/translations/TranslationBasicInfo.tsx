@@ -24,7 +24,7 @@ const TranslationBasicInfo = ({
 	return (
 		<>
 			<div style={{ maxWidth: '400px' }}>
-				<EuiDescriptionList type="column" compressed>
+				<EuiDescriptionList type="column">
 					<EuiDescriptionListTitle>
 						{t('translations.headword')}
 					</EuiDescriptionListTitle>

@@ -28,7 +28,7 @@ const QuoteBasicInfo = ({ quote }: QuoteBasicInfoProps): React.ReactElement => {
 			<EuiSpacer size="l" />
 
 			<div style={{ maxWidth: '400px' }}>
-				<EuiDescriptionList type="column" compressed>
+				<EuiDescriptionList type="column">
 					<EuiDescriptionListTitle>
 						{t('quotes.quoteType')}
 					</EuiDescriptionListTitle>

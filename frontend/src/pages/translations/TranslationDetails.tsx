@@ -64,7 +64,6 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 				pageTitle: translationText,
 				rightSideItems: [
 					<EuiButton
-						size="s"
 						href={EntryUrlMapper.edit(translation)}
 						onClick={(
 							e: React.MouseEvent<HTMLAnchorElement>,
@@ -84,7 +83,6 @@ const Layout = observer(({ store }: LayoutProps): React.ReactElement => {
 						{t('shared.doEdit')}
 					</EuiButton>,
 					<EuiButton
-						size="s"
 						href={EntryUrlMapper.revisions(translation)}
 						onClick={(
 							e: React.MouseEvent<HTMLAnchorElement>,

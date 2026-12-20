@@ -54,7 +54,6 @@ const ArtistLinkEdit = observer(
 					}}
 				>
 					<EuiSelect
-						compressed
 						options={allowedLinkTypes.map((linkType) => ({
 							value: linkType,
 							text: t(`linkPhrases.${linkType}`),
@@ -73,7 +72,6 @@ const ArtistLinkEdit = observer(
 				>
 					<EuiButtonIcon
 						iconType={DeleteRegular}
-						size="xs"
 						color="danger"
 						onClick={(): void =>
 							artistLinkListEditStore.remove(store)
@@ -133,7 +131,6 @@ export const ArtistLinkListEdit = observer(
 							artistLink.setLinkType(allowedLinkTypes[0]);
 						});
 					}}
-					size="s"
 					iconType={AddRegular}
 					disabled={false}
 				>

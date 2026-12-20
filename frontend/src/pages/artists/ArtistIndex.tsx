@@ -32,7 +32,6 @@ const ArtistIndex = observer((): React.ReactElement => {
 				pageTitle: t('shared.artists'),
 				rightSideItems: [
 					<EuiButton
-						size="s"
 						href="/artists/create"
 						onClick={(e: any): void => {
 							e.preventDefault();
